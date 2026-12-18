@@ -62,6 +62,7 @@ button { font: inherit; cursor: pointer; }
 .dots { display: inline-flex; gap: 4px; }
 .dot { width: 8px; height: 8px; border-radius: 50%; border: 1px solid #9AA0B4; }
 .dot.on { background: var(--brand); border-color: var(--brand); }
+.streak-short { display: none; }
 
 /* Main column */
 main { flex: 1; width: 100%; max-width: 680px; margin: 0 auto; padding: 72px 24px 48px; outline: none; }
@@ -198,9 +199,19 @@ main { flex: 1; width: 100%; max-width: 680px; margin: 0 auto; padding: 72px 24p
 
 @media (max-width: 640px) {
   body { font-size: 18px; }
-  .site-header { padding: 16px 16px 0; justify-content: center; }
-  .brand { flex: 1 1 auto; }
-  .site-nav { order: 3; width: 100%; justify-content: center; border-top: 1px solid var(--rule); padding-top: 4px; }
+  /* Header on one row: the integral mark, swipeable tabs, a compact streak */
+  .site-header { padding: 8px 16px 0; flex-wrap: nowrap; gap: 12px; border-bottom: 1px solid var(--rule); }
+  .brand { flex: none; font-size: 28px; }
+  .brand-name { display: none; }
+  .site-nav {
+    flex: 1 1 auto; min-width: 0; gap: 0; justify-content: center;
+    overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .site-nav::-webkit-scrollbar { display: none; }
+  .site-nav a { padding: 10px 10px; white-space: nowrap; }
+  .streak-chip { flex: none; gap: 0; }
+  .streak-chip .dots, .streak-chip .streak-text { display: none; }
+  .streak-chip .streak-short { display: inline; }
   main { padding: 40px 18px 32px; }
   .step { grid-template-columns: 32px minmax(0, 1fr); }
   .step-body { font-size: 17px; }

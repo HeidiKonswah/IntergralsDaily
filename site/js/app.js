@@ -81,7 +81,8 @@ function renderHeader(route) {
   const week = store.lastDays(7);
   chip.replaceChildren(
     h("span", { class: "dots", "aria-hidden": "true" }, week.map((d) => h("span", { class: "dot" + (d.active ? " on" : "") }))),
-    current === 1 ? "1-day streak" : `${current}-day streak`,
+    h("span", { class: "streak-text" }, current === 1 ? "1-day streak" : `${current}-day streak`),
+    h("span", { class: "streak-short", "aria-hidden": "true" }, `${current}-day`),
   );
   chip.setAttribute("aria-label", `Your streak: ${current} ${current === 1 ? "day" : "days"}. See progress.`);
 }
