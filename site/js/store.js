@@ -91,6 +91,16 @@ export function activeDays() {
   return [...days].sort();
 }
 
+/** How many problems were solved on each day: { "2026-12-18": 3, ... } */
+export function solvedCountsByDay() {
+  const data = load();
+  const byDay = {};
+  const add = (day, id) => (byDay[day] ||= new Set()).add(id);
+  for (const [id, s] of Object.entries(data.solved)) add(s.date, id);
+  for (const [day, ids] of Object.entries(data.challenges)) for (const id of ids) add(day, id);
+  return Object.fromEntries(Object.entries(byDay).map(([day, ids]) => [day, ids.size]));
+}
+
 export function solvedOn(key) {
   return activeDays().includes(key);
 }
