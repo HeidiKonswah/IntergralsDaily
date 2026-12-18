@@ -271,6 +271,7 @@ function viewProgress() {
       ["M", "T", "W", "T", "F", "S", "S"].map((d) => h("span", { class: "h", "aria-hidden": "true" }, d)),
       cells,
     ),
+    syncSection(),
     h("div", { class: "danger-zone" },
       h("button", {
         class: "link-btn",
@@ -282,6 +283,48 @@ function viewProgress() {
         },
       }, "Reset progress"),
     ),
+  );
+}
+
+function syncLink() {
+  return `${location.origin}${location.pathname}#/sync/${store.exportCode()}`;
+}
+
+function syncSection() {
+  const status = h("p", { class: "note", role: "status" });
+  const field = h("input", { class: "sync-field", type: "text", readonly: true, value: syncLink(), "aria-label": "Your sync link", onfocus: (e) => e.target.select() });
+  const copy = async () => {
+    field.value = syncLink();
+    try {
+      await navigator.clipboard.writeText(field.value);
+      status.textContent = "Link copied. Open it on your other device.";
+    } catch {
+      field.select();
+      status.textContent = "Select the link above and copy it.";
+    }
+  };
+  const share = navigator.share
+    ? h("button", { class: "btn", onclick: () => navigator.share({ title: "Integrals Daily progress", url: syncLink() }).catch(() => {}) }, "Share link")
+    : null;
+  return h("section", { class: "sync", "aria-labelledby": "sync-h" },
+    h("h2", { class: "section-label", id: "sync-h" }, "Use another device"),
+    h("p", { class: "sync-text" }, "Open this link on your phone or computer to add your progress there. It holds your solved problems and streak, so keep it to yourself. Do it again whenever you switch devices; progress from both sides is combined."),
+    field,
+    h("div", { class: "row" }, h("button", { class: "btn solid", onclick: copy }, "Copy link"), share),
+    status,
+  );
+}
+
+function viewSync(code) {
+  const added = store.importCode(code);
+  // Drop the code from the address bar so it isn't bookmarked or re-imported.
+  history.replaceState(null, "", `${location.pathname}#/`);
+  return h("div", {},
+    h("h1", { class: "page-title" }, added < 0 ? "That link didn’t work" : "Progress synced"),
+    h("p", { class: "page-sub" }, added < 0
+      ? "The sync link looks incomplete. Copy it again from the Progress page on your other device."
+      : added === 0 ? "This device already had everything in that link." : `Added ${added} solved ${added === 1 ? "problem" : "problems"} to this device.`),
+    h("p", { class: "page-sub" }, h("a", { href: "#/progress" }, "See your progress →")),
   );
 }
 
@@ -300,6 +343,7 @@ function parse() {
   if (route === "library") return { name: "library" };
   if (route === "progress") return { name: "progress" };
   if (route === "p" && arg) return { name: "problem", id: decodeURIComponent(arg) };
+  if (route === "sync" && arg) return { name: "sync", code: arg };
   return { name: "notfound" };
 }
 
@@ -309,9 +353,10 @@ function rerender({ focusStep } = {}) {
     r.name === "today" ? viewToday() :
     r.name === "library" ? viewLibrary() :
     r.name === "progress" ? viewProgress() :
-    r.name === "problem" ? viewProblem(r.id) : viewNotFound();
+    r.name === "problem" ? viewProblem(r.id) :
+    r.name === "sync" ? viewSync(r.code) : viewNotFound();
   main.replaceChildren(view);
-  renderHeader(r.name === "problem" ? "library" : r.name);
+  renderHeader(r.name === "problem" ? "library" : r.name === "sync" ? "progress" : r.name);
   document.title = r.name === "today" ? "Integrals Daily" : `${r.name === "problem" ? "Problem" : r.name[0].toUpperCase() + r.name.slice(1)} · Integrals Daily`;
   if (focusStep != null) {
     const el = document.getElementById(`step-${focusStep}`);

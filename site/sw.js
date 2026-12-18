@@ -1,5 +1,5 @@
 // Offline support: precache the app shell, then serve from cache and refresh in the background.
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = `integrals-daily-${VERSION}`;
 const SHELL = [
   "./",

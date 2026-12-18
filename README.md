@@ -2,6 +2,8 @@
 
 One integral a day, from high school to advanced. You see the problem first, and reveal the solution one step at a time only when you ask. Progress and your daily streak are saved in the browser. It installs as an app on phones (PWA) and works offline.
 
+To use more than one device, the Progress page has a sync link. Opening it on another device merges your solved problems and streak there. No account or server is involved: the progress travels inside the link.
+
 ## Layout
 
 - `site/` is the static site that GitHub Pages serves. No build step.
