@@ -437,3 +437,249 @@ def all_problems():
         item["id"] = f"L{lvl}-{counters[lvl]:02d}"
         out.append(item)
     return out
+
+
+# ================================================================ Additions (2026-12-18)
+# Append only: problem ids come from order within a level, so existing ids stay stable.
+
+# ---- Level 1
+p(1, "Polynomials", r"\int \left(6x^5 - 4x^3 + x\right)dx", [
+    ("Term by term", r"Integrate each power separately with $\int x^n\,dx = \dfrac{x^{n+1}}{n+1}$."),
+    ("Apply the power rule", r"$6\cdot\dfrac{x^6}{6} - 4\cdot\dfrac{x^4}{4} + \dfrac{x^2}{2}$"),
+    ("Simplify", r"$x^6 - x^4 + \dfrac{x^2}{2} + C$"),
+], r"x^6 - x^4 + \dfrac{x^2}{2} + C", ("ind", "6*x**5-4*x**3+x", "x**6-x**4+x**2/2", (-2, 2)))
+
+p(1, "Fractional powers", r"\int \sqrt[3]{x}\,dx", [
+    ("Rewrite as a power", r"$\sqrt[3]{x} = x^{1/3}$"),
+    ("Power rule", r"$\dfrac{x^{4/3}}{4/3} = \dfrac{3}{4}x^{4/3}$"),
+], r"\tfrac{3}{4}x^{4/3} + C", ("ind", "x**Rational(1,3)", "3*x**Rational(4,3)/4", (0.2, 5)))
+
+p(1, "Split the fraction", r"\int \frac{x^2 - 1}{x^2}\,dx", [
+    ("Divide each term", r"$\dfrac{x^2 - 1}{x^2} = 1 - x^{-2}$"),
+    ("Integrate", r"$x - \dfrac{x^{-1}}{-1} = x + \dfrac{1}{x}$"),
+], r"x + \dfrac{1}{x} + C", ("ind", "(x**2-1)/x**2", "x+1/x", (0.2, 5)))
+
+p(1, "Exponentials", r"\int \left(e^x - \frac{1}{x}\right)dx", [
+    ("Two standard results", r"$\int e^x\,dx = e^x$ and $\int \dfrac{1}{x}\,dx = \ln|x|$"),
+    ("Combine", r"$e^x - \ln|x| + C$"),
+], r"e^x - \ln|x| + C", ("ind", "exp(x)-1/x", "exp(x)-log(x)", (0.2, 4)))
+
+p(1, "The 1/x rule", r"\int_1^{e} \frac{1}{x}\,dx", [
+    ("Antiderivative", r"$\ln x$ (here $x > 0$)"),
+    ("Evaluate", r"$\ln e - \ln 1 = 1 - 0 = 1$"),
+], r"1", ("def", "1/x", "1", "E", "1"))
+
+p(1, "Exponentials", r"\int \left(x + e^x\right)dx", [
+    ("Term by term", r"$\int x\,dx = \dfrac{x^2}{2}$ and $\int e^x\,dx = e^x$"),
+    ("Combine", r"$\dfrac{x^2}{2} + e^x + C$"),
+], r"\dfrac{x^2}{2} + e^x + C", ("ind", "x+exp(x)", "x**2/2+exp(x)", (-2, 2)))
+
+p(1, "Trig basics", r"\int \left(3\cos x - 2\sin x\right)dx", [
+    ("Know the pair", r"$\int \cos x\,dx = \sin x$ and $\int \sin x\,dx = -\cos x$"),
+    ("Apply with the constants", r"$3\sin x - 2(-\cos x) = 3\sin x + 2\cos x$"),
+], r"3\sin x + 2\cos x + C", ("ind", "3*cos(x)-2*sin(x)", "3*sin(x)+2*cos(x)", (-3, 3)))
+
+p(1, "Trig basics", r"\int_0^{\pi} \sin x\,dx", [
+    ("Antiderivative", r"$-\cos x$"),
+    ("Evaluate", r"$-\cos\pi - (-\cos 0) = 1 + 1 = 2$"),
+], r"2", ("def", "sin(x)", "0", "pi", "2"))
+
+p(1, "Signed area", r"\int_0^3 \left(x^2 - 2x\right)dx", [
+    ("Antiderivative", r"$\dfrac{x^3}{3} - x^2$"),
+    ("Evaluate", r"$(9 - 9) - (0) = 0$"),
+    ("Why zero?", r"The curve is below the axis on $(0, 2)$ and above it on $(2, 3)$. The two areas cancel exactly."),
+], r"0", ("def", "x**2-2*x", "0", "3", "0"))
+
+p(1, "Definite integrals", r"\int_1^9 \frac{1}{\sqrt{x}}\,dx", [
+    ("Antiderivative", r"$\int x^{-1/2}\,dx = 2\sqrt{x}$"),
+    ("Evaluate", r"$2\sqrt{9} - 2\sqrt{1} = 6 - 2 = 4$"),
+], r"4", ("def", "1/sqrt(x)", "1", "9", "4"))
+
+# ---- Level 2
+p(2, "u-substitution", r"\int x^2\left(x^3 + 1\right)^4 dx", [
+    ("Choose u", r"Let $u = x^3 + 1$, so $du = 3x^2\,dx$ and $x^2\,dx = \dfrac{du}{3}$."),
+    ("Integrate", r"$\dfrac{1}{3}\int u^4\,du = \dfrac{u^5}{15}$"),
+    ("Back to x", r"$\dfrac{(x^3+1)^5}{15} + C$"),
+], r"\dfrac{(x^3+1)^5}{15} + C", ("ind", "x**2*(x**3+1)**4", "(x**3+1)**5/15", (-1.2, 1.2)))
+
+p(2, "u-substitution", r"\int \cos x\, e^{\sin x}\,dx", [
+    ("Choose u", r"Let $u = \sin x$, so $du = \cos x\,dx$."),
+    ("Integrate", r"$\int e^u\,du = e^u$"),
+    ("Back to x", r"$e^{\sin x} + C$"),
+], r"e^{\sin x} + C", ("ind", "cos(x)*exp(sin(x))", "exp(sin(x))", (-3, 3)))
+
+p(2, "u-substitution", r"\int \frac{x}{\sqrt{x^2 + 1}}\,dx", [
+    ("Choose u", r"Let $u = x^2 + 1$, so $x\,dx = \dfrac{du}{2}$."),
+    ("Integrate", r"$\dfrac{1}{2}\int u^{-1/2}\,du = u^{1/2}$"),
+    ("Back to x", r"$\sqrt{x^2 + 1} + C$"),
+], r"\sqrt{x^2+1} + C", ("ind", "x/sqrt(x**2+1)", "sqrt(x**2+1)", (-3, 3)))
+
+p(2, "Logarithms", r"\int \frac{2x + 3}{x^2 + 3x + 1}\,dx", [
+    ("Spot the derivative", r"$\dfrac{d}{dx}\left(x^2 + 3x + 1\right) = 2x + 3$, exactly the top."),
+    ("Use the log rule", r"$\int \dfrac{f'(x)}{f(x)}\,dx = \ln|f(x)|$"),
+    ("Answer", r"$\ln\left|x^2 + 3x + 1\right| + C$"),
+], r"\ln\left|x^2 + 3x + 1\right| + C", ("ind", "(2*x+3)/(x**2+3*x+1)", "log(x**2+3*x+1)", (0.1, 4)))
+
+p(2, "Logarithms", r"\int \cot x\,dx", [
+    ("Write as cosine over sine", r"$\cot x = \dfrac{\cos x}{\sin x}$, and the top is the derivative of the bottom."),
+    ("Log rule", r"$\ln|\sin x| + C$"),
+], r"\ln|\sin x| + C", ("ind", "cos(x)/sin(x)", "log(sin(x))", (0.2, 3)))
+
+p(2, "Double-angle identity", r"\int \cos^2 x\,dx", [
+    ("Use the identity", r"$\cos^2 x = \dfrac{1 + \cos 2x}{2}$"),
+    ("Integrate", r"$\dfrac{x}{2} + \dfrac{\sin 2x}{4} + C$"),
+], r"\dfrac{x}{2} + \dfrac{\sin 2x}{4} + C", ("ind", "cos(x)**2", "x/2+sin(2*x)/4", (-3, 3)))
+
+p(2, "Trig integrals", r"\int \sec x\tan x\,dx", [
+    ("Know the derivative", r"$\dfrac{d}{dx}\sec x = \sec x\tan x$"),
+    ("So", r"$\sec x + C$"),
+], r"\sec x + C", ("ind", "tan(x)/cos(x)", "1/cos(x)", (-1.2, 1.2)))
+
+p(2, "Inverse trig", r"\int \frac{1}{4 + x^2}\,dx", [
+    ("Factor out the 4", r"$\dfrac{1}{4}\int \dfrac{dx}{1 + (x/2)^2}$"),
+    ("Substitute", r"Let $u = \dfrac{x}{2}$, $dx = 2\,du$: $\;\dfrac{1}{2}\int \dfrac{du}{1+u^2} = \dfrac{1}{2}\arctan u$"),
+    ("Back to x", r"$\dfrac{1}{2}\arctan\dfrac{x}{2} + C$"),
+], r"\tfrac{1}{2}\arctan\dfrac{x}{2} + C", ("ind", "1/(4+x**2)", "atan(x/2)/2", (-3, 3)))
+
+p(2, "Inverse trig", r"\int \frac{1}{\sqrt{9 - x^2}}\,dx", [
+    ("Factor out the 9", r"$\dfrac{1}{3}\int \dfrac{dx}{\sqrt{1 - (x/3)^2}}$"),
+    ("Substitute", r"Let $u = \dfrac{x}{3}$, $dx = 3\,du$: $\;\int \dfrac{du}{\sqrt{1-u^2}} = \arcsin u$"),
+    ("Back to x", r"$\arcsin\dfrac{x}{3} + C$"),
+], r"\arcsin\dfrac{x}{3} + C", ("ind", "1/sqrt(9-x**2)", "asin(x/3)", (-2.5, 2.5)))
+
+p(2, "Area between curves", r"\int_0^2 \left(2x - x^2\right)dx", [
+    ("Find where they meet", r"$x^2 = 2x$ at $x = 0$ and $x = 2$. In between, $2x$ is on top."),
+    ("Integrate top minus bottom", r"$x^2 - \dfrac{x^3}{3}\Big|_0^2 = 4 - \dfrac{8}{3} = \dfrac{4}{3}$"),
+], r"\dfrac{4}{3}", ("def", "2*x-x**2", "0", "2", "Rational(4,3)"),
+  prompt="Find the area enclosed between y = x² and y = 2x.")
+
+# ---- Level 3
+p(3, "Integration by parts", r"\int x e^{-x}\,dx", [
+    ("Choose u and dv", r"$u = x,\; dv = e^{-x}dx \Rightarrow du = dx,\; v = -e^{-x}$"),
+    ("Apply the formula", r"$-x e^{-x} + \int e^{-x}\,dx = -x e^{-x} - e^{-x}$"),
+    ("Factor", r"$-e^{-x}(x + 1) + C$"),
+], r"-e^{-x}(x + 1) + C", ("ind", "x*exp(-x)", "-exp(-x)*(x+1)", (-2, 3)))
+
+p(3, "Integration by parts", r"\int x\sec^2 x\,dx", [
+    ("Choose u and dv", r"$u = x,\; dv = \sec^2 x\,dx \Rightarrow du = dx,\; v = \tan x$"),
+    ("Apply the formula", r"$x\tan x - \int \tan x\,dx$"),
+    ("Finish", r"$\int \tan x\,dx = -\ln|\cos x|$, so the answer is $x\tan x + \ln|\cos x| + C$."),
+], r"x\tan x + \ln|\cos x| + C", ("ind", "x/cos(x)**2", "x*tan(x)+log(cos(x))", (-1.2, 1.2)))
+
+p(3, "Definite by parts", r"\int_1^{e} \ln x\,dx", [
+    ("Antiderivative by parts", r"$u = \ln x,\; dv = dx$ gives $x\ln x - x$."),
+    ("Evaluate", r"$(e\cdot 1 - e) - (1\cdot 0 - 1) = 0 + 1 = 1$"),
+], r"1", ("def", "log(x)", "1", "E", "1"))
+
+p(3, "Trig powers", r"\int \cos^3 x\,dx", [
+    ("Peel off one cosine", r"$\cos^3 x = \left(1 - \sin^2 x\right)\cos x$"),
+    ("Substitute", r"Let $u = \sin x$: $\;\int (1 - u^2)\,du = u - \dfrac{u^3}{3}$"),
+    ("Back to x", r"$\sin x - \dfrac{\sin^3 x}{3} + C$"),
+], r"\sin x - \dfrac{\sin^3 x}{3} + C", ("ind", "cos(x)**3", "sin(x)-sin(x)**3/3", (-3, 3)))
+
+p(3, "Trig powers", r"\int \tan^2 x\,dx", [
+    ("Use the Pythagorean identity", r"$\tan^2 x = \sec^2 x - 1$"),
+    ("Integrate", r"$\tan x - x + C$"),
+], r"\tan x - x + C", ("ind", "tan(x)**2", "tan(x)-x", (-1.2, 1.2)))
+
+p(3, "Trig powers", r"\int \sin^3 x\cos^2 x\,dx", [
+    ("Peel off one sine", r"$\sin^3 x\cos^2 x = \left(1 - \cos^2 x\right)\cos^2 x\,\sin x$"),
+    ("Substitute", r"Let $u = \cos x$, $du = -\sin x\,dx$: $\;-\int \left(u^2 - u^4\right)du = -\dfrac{u^3}{3} + \dfrac{u^5}{5}$"),
+    ("Back to x", r"$-\dfrac{\cos^3 x}{3} + \dfrac{\cos^5 x}{5} + C$"),
+], r"\dfrac{\cos^5 x}{5} - \dfrac{\cos^3 x}{3} + C", ("ind", "sin(x)**3*cos(x)**2", "cos(x)**5/5-cos(x)**3/3", (-3, 3)))
+
+p(3, "Partial fractions", r"\int \frac{1}{x(x + 1)}\,dx", [
+    ("Split", r"$\dfrac{1}{x(x+1)} = \dfrac{1}{x} - \dfrac{1}{x+1}$"),
+    ("Integrate", r"$\ln|x| - \ln|x + 1| + C = \ln\left|\dfrac{x}{x+1}\right| + C$"),
+], r"\ln\left|\dfrac{x}{x+1}\right| + C", ("ind", "1/(x*(x+1))", "log(x)-log(x+1)", (0.2, 5)))
+
+p(3, "Partial fractions", r"\int \frac{x + 1}{x^2 - 4}\,dx", [
+    ("Set up", r"$\dfrac{x+1}{(x-2)(x+2)} = \dfrac{A}{x-2} + \dfrac{B}{x+2}$, so $x + 1 = A(x+2) + B(x-2)$."),
+    ("Solve", r"$x = 2$: $\;3 = 4A$, so $A = \tfrac34$. $\quad x = -2$: $\;-1 = -4B$, so $B = \tfrac14$."),
+    ("Integrate", r"$\dfrac{3}{4}\ln|x - 2| + \dfrac{1}{4}\ln|x + 2| + C$"),
+], r"\tfrac{3}{4}\ln|x-2| + \tfrac{1}{4}\ln|x+2| + C", ("ind", "(x+1)/(x**2-4)", "3*log(x-2)/4+log(x+2)/4", (2.5, 6)))
+
+p(3, "Repeated factors", r"\int \frac{2x}{(x + 1)^2}\,dx", [
+    ("Set up for a repeated factor", r"$\dfrac{2x}{(x+1)^2} = \dfrac{A}{x+1} + \dfrac{B}{(x+1)^2}$, so $2x = A(x+1) + B$."),
+    ("Solve", r"Matching $x$ gives $A = 2$; then $x = -1$ gives $B = -2$."),
+    ("Integrate", r"$2\ln|x + 1| + \dfrac{2}{x + 1} + C$"),
+], r"2\ln|x+1| + \dfrac{2}{x+1} + C", ("ind", "2*x/(x+1)**2", "2*log(x+1)+2/(x+1)", (0, 5)))
+
+p(3, "Trig substitution", r"\int \frac{1}{\sqrt{x^2 + 1}}\,dx", [
+    ("Substitute", r"Let $x = \tan\theta$, $dx = \sec^2\theta\,d\theta$, $\sqrt{x^2+1} = \sec\theta$."),
+    ("Simplify", r"$\int \sec\theta\,d\theta = \ln|\sec\theta + \tan\theta|$"),
+    ("Back to x", r"$\ln\left(x + \sqrt{x^2 + 1}\right) + C$"),
+], r"\ln\left(x + \sqrt{x^2+1}\right) + C", ("ind", "1/sqrt(x**2+1)", "log(x+sqrt(x**2+1))", (-3, 3)))
+
+p(3, "Trig substitution", r"\int \frac{x^2}{\sqrt{1 - x^2}}\,dx", [
+    ("Substitute", r"Let $x = \sin\theta$, $dx = \cos\theta\,d\theta$, $\sqrt{1 - x^2} = \cos\theta$."),
+    ("Simplify", r"$\int \sin^2\theta\,d\theta = \dfrac{\theta}{2} - \dfrac{\sin\theta\cos\theta}{2}$"),
+    ("Back to x", r"$\dfrac{1}{2}\left(\arcsin x - x\sqrt{1 - x^2}\right) + C$"),
+], r"\tfrac{1}{2}\left(\arcsin x - x\sqrt{1-x^2}\right) + C", ("ind", "x**2/sqrt(1-x**2)", "(asin(x)-x*sqrt(1-x**2))/2", (-0.9, 0.9)))
+
+# ---- Level 4
+p(4, "Improper integrals", r"\int_0^1 \frac{1}{\sqrt{x}}\,dx", [
+    ("The problem is at 0", r"Write $\displaystyle\lim_{a\to0^+}\int_a^1 x^{-1/2}\,dx$."),
+    ("Integrate", r"$\displaystyle\lim_{a\to0^+}\left[2\sqrt{x}\right]_a^1 = \lim_{a\to0^+}\left(2 - 2\sqrt{a}\right)$"),
+    ("Take the limit", r"$= 2$. The area is finite even though the curve shoots up at $0$."),
+], r"2", ("def", "1/sqrt(x)", "0", "1", "2"))
+
+p(4, "Improper integrals", r"\int_0^{\infty} e^{-2x}\,dx", [
+    ("Write as a limit", r"$\displaystyle\lim_{b\to\infty}\int_0^b e^{-2x}\,dx = \lim_{b\to\infty}\left[-\frac{e^{-2x}}{2}\right]_0^b$"),
+    ("Take the limit", r"$\displaystyle\lim_{b\to\infty}\left(\frac{1}{2} - \frac{e^{-2b}}{2}\right) = \frac{1}{2}$"),
+], r"\dfrac{1}{2}", ("def", "exp(-2*x)", "0", "oo", "Rational(1,2)"))
+
+p(4, "Improper integrals", r"\int_2^{\infty} \frac{1}{x(\ln x)^2}\,dx", [
+    ("Substitute", r"Let $u = \ln x$, $du = \dfrac{dx}{x}$. The limits become $\ln 2$ and $\infty$."),
+    ("Integrate", r"$\displaystyle\int_{\ln 2}^{\infty} u^{-2}\,du = \left[-\frac{1}{u}\right]_{\ln 2}^{\infty}$"),
+    ("Evaluate", r"$0 - \left(-\dfrac{1}{\ln 2}\right) = \dfrac{1}{\ln 2}$"),
+], r"\dfrac{1}{\ln 2}", ("num", "quad(lambda u: exp(u) / (exp(u) * u**2), [log(2), inf])", "1/log(2)"))
+
+p(4, "Gamma function", r"\int_0^{\infty} \sqrt{x}\,e^{-x}\,dx", [
+    ("Recognise Gamma", r"$\sqrt{x} = x^{3/2 - 1}$, so this is $\Gamma\!\left(\tfrac{3}{2}\right)$."),
+    ("Use Γ(n+1) = nΓ(n)", r"$\Gamma\!\left(\tfrac32\right) = \tfrac12\,\Gamma\!\left(\tfrac12\right)$"),
+    ("Use Γ(1/2) = √π", r"$\dfrac{\sqrt{\pi}}{2}$"),
+], r"\dfrac{\sqrt{\pi}}{2}", ("def", "sqrt(x)*exp(-x)", "0", "oo", "sqrt(pi)/2"))
+
+p(4, "Beta function", r"\int_0^{\pi/2} \sin^2 x\cos^2 x\,dx", [
+    ("Trig form of Beta", r"$\displaystyle\int_0^{\pi/2}\sin^{2a-1}x\cos^{2b-1}x\,dx = \frac{1}{2}B(a, b)$. Here $a = b = \tfrac32$."),
+    ("Gamma formula", r"$\dfrac{1}{2}\cdot\dfrac{\Gamma(\frac32)^2}{\Gamma(3)} = \dfrac{1}{2}\cdot\dfrac{\pi/4}{2}$"),
+    ("Simplify", r"$\dfrac{\pi}{16}$"),
+], r"\dfrac{\pi}{16}", ("def", "sin(x)**2*cos(x)**2", "0", "pi/2", "pi/16"))
+
+p(4, "Double integrals", r"\int_0^1\!\!\int_0^1 x y^2\,dy\,dx", [
+    ("Separate", r"The region is a square and the integrand is a product, so it splits: $\displaystyle\int_0^1 x\,dx\cdot\int_0^1 y^2\,dy$."),
+    ("Evaluate", r"$\dfrac{1}{2}\cdot\dfrac{1}{3} = \dfrac{1}{6}$"),
+], r"\dfrac{1}{6}", ("num", "quad(lambda x, y: x*y**2, [0, 1], [0, 1])", "Rational(1,6)"))
+
+p(4, "Polar coordinates", r"\iint_{x^2 + y^2 \le 4} dA", [
+    ("Switch to polar", r"$dA = r\,dr\,d\theta$ over $0 \le r \le 2$, $0 \le \theta \le 2\pi$."),
+    ("Integrate", r"$\displaystyle\int_0^{2\pi}\!\!\int_0^2 r\,dr\,d\theta = 2\pi\cdot 2 = 4\pi$"),
+    ("Check", r"That is the area of a circle of radius $2$: $\pi r^2 = 4\pi$."),
+], r"4\pi", ("num", "quad(lambda r, t: r, [0, 2], [0, 2*pi])", "4*pi"),
+  prompt="Find the area of the disc of radius 2.")
+
+p(4, "Feynman's trick", r"\int_0^{\infty} \frac{e^{-x} - e^{-2x}}{x}\,dx", [
+    ("Add a parameter", r"Let $I(a) = \displaystyle\int_0^\infty \frac{e^{-x} - e^{-ax}}{x}\,dx$. We want $I(2)$, and $I(1) = 0$."),
+    ("Differentiate in a", r"$I'(a) = \displaystyle\int_0^\infty e^{-ax}\,dx = \frac{1}{a}$"),
+    ("Integrate back", r"$I(a) = \ln a$, using $I(1) = 0$. So $I(2) = \ln 2$."),
+], r"\ln 2", ("def", "(exp(-x)-exp(-2*x))/x", "0", "oo", "log(2)"))
+
+p(4, "Contour integration", r"\int_{-\infty}^{\infty} \frac{dx}{x^2 + 2x + 2}", [
+    ("Poles", r"$z^2 + 2z + 2 = 0$ at $z = -1 \pm i$. Only $-1 + i$ is in the upper half-plane."),
+    ("Residue", r"$\dfrac{1}{(-1+i) - (-1-i)} = \dfrac{1}{2i}$"),
+    ("Residue theorem", r"$2\pi i\cdot\dfrac{1}{2i} = \pi$. (Check: completing the square gives $\arctan(x+1)$, which also gives $\pi$.)"),
+], r"\pi", ("def", "1/(x**2+2*x+2)", "-oo", "oo", "pi"))
+
+p(4, "Contour integration", r"\int_{-\infty}^{\infty} \frac{dx}{1 + x^4}", [
+    ("Poles in the upper half-plane", r"$z^4 = -1$ at $z_1 = e^{i\pi/4}$ and $z_2 = e^{3i\pi/4}$."),
+    ("Residues", r"$\operatorname{Res} = \dfrac{1}{4z^3} = -\dfrac{z}{4}$ (since $z^4 = -1$). Sum: $-\dfrac{z_1 + z_2}{4} = -\dfrac{i\sqrt{2}}{4}$."),
+    ("Residue theorem", r"$2\pi i\cdot\left(-\dfrac{i\sqrt2}{4}\right) = \dfrac{\pi\sqrt{2}}{2} = \dfrac{\pi}{\sqrt{2}}$"),
+], r"\dfrac{\pi}{\sqrt{2}}", ("def", "1/(1+x**4)", "-oo", "oo", "pi/sqrt(2)"))
+
+p(4, "Symmetry tricks", r"\int_0^{\pi} \frac{x\sin x}{1 + \cos^2 x}\,dx", [
+    ("Reflect", r"Replace $x$ by $\pi - x$: $\sin$ is unchanged and $\cos^2$ is unchanged, so $I = \displaystyle\int_0^\pi \frac{(\pi - x)\sin x}{1 + \cos^2 x}\,dx$."),
+    ("Add the two forms", r"$2I = \pi\displaystyle\int_0^\pi \frac{\sin x}{1 + \cos^2 x}\,dx$"),
+    ("Substitute u = cos x", r"$\displaystyle\int_{-1}^{1}\frac{du}{1+u^2} = \frac{\pi}{2}$, so $2I = \dfrac{\pi^2}{2}$."),
+    ("Answer", r"$I = \dfrac{\pi^2}{4}$"),
+], r"\dfrac{\pi^2}{4}", ("def", "x*sin(x)/(1+cos(x)**2)", "0", "pi", "pi**2/4"))

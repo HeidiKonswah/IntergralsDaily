@@ -8,6 +8,7 @@ export const PROBLEMS = [
   "prompt": "Find the antiderivative.",
   "q": "\\int 3x^2\\,dx",
   "answer": "x^3 + C",
+  "tech": "power-rule",
   "steps": [
    {
     "title": "Recall the power rule",
@@ -32,6 +33,7 @@ export const PROBLEMS = [
   "prompt": "Find the antiderivative.",
   "q": "\\int \\left(4x^3 - 2x + 5\\right)dx",
   "answer": "x^4 - x^2 + 5x + C",
+  "tech": "power-rule",
   "steps": [
    {
     "title": "Integrate term by term",
@@ -60,6 +62,7 @@ export const PROBLEMS = [
   "prompt": "Find the antiderivative.",
   "q": "\\int \\sqrt{x}\\,dx",
   "answer": "\\tfrac{2}{3}x^{3/2} + C",
+  "tech": "power-rule",
   "steps": [
    {
     "title": "Rewrite as a power",
@@ -84,6 +87,7 @@ export const PROBLEMS = [
   "prompt": "Find the antiderivative.",
   "q": "\\int \\frac{1}{x^3}\\,dx",
   "answer": "-\\dfrac{1}{2x^2} + C",
+  "tech": "power-rule",
   "steps": [
    {
     "title": "Rewrite as a power",
@@ -102,34 +106,13 @@ export const PROBLEMS = [
   }
  },
  {
-  "id": "L1-05",
-  "level": 1,
-  "topic": "Definite integrals",
-  "prompt": "Evaluate the integral.",
-  "q": "\\int_0^2 x^2\\,dx",
-  "answer": "\\dfrac{8}{3}",
-  "steps": [
-   {
-    "title": "Find an antiderivative",
-    "body": "$\\int x^2\\,dx = \\dfrac{x^3}{3}$"
-   },
-   {
-    "title": "Evaluate at the limits",
-    "body": "$\\dfrac{2^3}{3} - \\dfrac{0^3}{3} = \\dfrac{8}{3}$"
-   }
-  ],
-  "check": {
-   "kind": "val",
-   "value": 2.6666666666666665
-  }
- },
- {
   "id": "L1-06",
   "level": 1,
   "topic": "Expand first",
   "prompt": "Find the antiderivative.",
   "q": "\\int (x+1)^2\\,dx",
   "answer": "\\dfrac{x^3}{3} + x^2 + x + C",
+  "tech": "power-rule",
   "steps": [
    {
     "title": "Expand the square",
@@ -148,128 +131,13 @@ export const PROBLEMS = [
   }
  },
  {
-  "id": "L1-07",
-  "level": 1,
-  "topic": "Exponentials",
-  "prompt": "Find the antiderivative.",
-  "q": "\\int \\left(2e^x + 3\\right)dx",
-  "answer": "2e^x + 3x + C",
-  "steps": [
-   {
-    "title": "Remember",
-    "body": "$e^x$ is its own derivative, so $\\int e^x\\,dx = e^x$."
-   },
-   {
-    "title": "Integrate term by term",
-    "body": "$2e^x + 3x + C$"
-   }
-  ],
-  "check": {
-   "kind": "ind",
-   "F": "3*x + 2*exp(x)",
-   "lo": -3,
-   "hi": 3
-  }
- },
- {
-  "id": "L1-08",
-  "level": 1,
-  "topic": "The 1/x rule",
-  "prompt": "Find the antiderivative.",
-  "q": "\\int \\frac{5}{x}\\,dx",
-  "answer": "5\\ln|x| + C",
-  "steps": [
-   {
-    "title": "Pull out the constant",
-    "body": "$5\\int \\dfrac{1}{x}\\,dx$"
-   },
-   {
-    "title": "Use the log rule",
-    "body": "$\\int \\dfrac{1}{x}\\,dx = \\ln|x|$, so the answer is $5\\ln|x| + C$."
-   }
-  ],
-  "check": {
-   "kind": "ind",
-   "F": "5*log(x)",
-   "lo": 0.2,
-   "hi": 5
-  }
- },
- {
-  "id": "L1-09",
-  "level": 1,
-  "topic": "Trig basics",
-  "prompt": "Evaluate the integral.",
-  "q": "\\int_0^{\\pi/2} \\cos x\\,dx",
-  "answer": "1",
-  "steps": [
-   {
-    "title": "Antiderivative",
-    "body": "$\\int \\cos x\\,dx = \\sin x$"
-   },
-   {
-    "title": "Evaluate",
-    "body": "$\\sin\\dfrac{\\pi}{2} - \\sin 0 = 1 - 0 = 1$"
-   }
-  ],
-  "check": {
-   "kind": "val",
-   "value": 1.0
-  }
- },
- {
-  "id": "L1-10",
-  "level": 1,
-  "topic": "Trig basics",
-  "prompt": "Find the antiderivative.",
-  "q": "\\int \\left(\\sin x + \\cos x\\right)dx",
-  "answer": "\\sin x - \\cos x + C",
-  "steps": [
-   {
-    "title": "Know the pair",
-    "body": "$\\int \\sin x\\,dx = -\\cos x$ and $\\int \\cos x\\,dx = \\sin x$"
-   },
-   {
-    "title": "Combine",
-    "body": "$-\\cos x + \\sin x + C$"
-   }
-  ],
-  "check": {
-   "kind": "ind",
-   "F": "sin(x) - cos(x)",
-   "lo": -3,
-   "hi": 3
-  }
- },
- {
-  "id": "L1-11",
-  "level": 1,
-  "topic": "Definite integrals",
-  "prompt": "Evaluate the integral.",
-  "q": "\\int_1^4 (2x - 1)\\,dx",
-  "answer": "12",
-  "steps": [
-   {
-    "title": "Antiderivative",
-    "body": "$x^2 - x$"
-   },
-   {
-    "title": "Evaluate at the limits",
-    "body": "$(16 - 4) - (1 - 1) = 12$"
-   }
-  ],
-  "check": {
-   "kind": "val",
-   "value": 12.0
-  }
- },
- {
   "id": "L1-12",
   "level": 1,
   "topic": "Split the fraction",
   "prompt": "Find the antiderivative.",
   "q": "\\int \\frac{x^2 + 1}{x}\\,dx",
   "answer": "\\dfrac{x^2}{2} + \\ln|x| + C",
+  "tech": "power-rule",
   "steps": [
    {
     "title": "Divide each term by x",
@@ -294,6 +162,7 @@ export const PROBLEMS = [
   "prompt": "Find the antiderivative.",
   "q": "\\int x(x - 3)\\,dx",
   "answer": "\\dfrac{x^3}{3} - \\dfrac{3x^2}{2} + C",
+  "tech": "power-rule",
   "steps": [
    {
     "title": "Multiply out",
@@ -312,12 +181,382 @@ export const PROBLEMS = [
   }
  },
  {
+  "id": "L1-16",
+  "level": 1,
+  "topic": "Fractional powers",
+  "prompt": "Find the antiderivative.",
+  "q": "\\int \\frac{1}{\\sqrt{x}}\\,dx",
+  "answer": "2\\sqrt{x} + C",
+  "tech": "power-rule",
+  "steps": [
+   {
+    "title": "Rewrite as a power",
+    "body": "$\\dfrac{1}{\\sqrt{x}} = x^{-1/2}$"
+   },
+   {
+    "title": "Power rule",
+    "body": "$\\dfrac{x^{1/2}}{1/2} = 2\\sqrt{x}$"
+   }
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "2*sqrt(x)",
+   "lo": 0.2,
+   "hi": 5
+  }
+ },
+ {
+  "id": "L1-17",
+  "level": 1,
+  "topic": "Polynomials",
+  "prompt": "Find the antiderivative.",
+  "q": "\\int \\left(6x^5 - 4x^3 + x\\right)dx",
+  "answer": "x^6 - x^4 + \\dfrac{x^2}{2} + C",
+  "tech": "power-rule",
+  "steps": [
+   {
+    "title": "Term by term",
+    "body": "Integrate each power separately with $\\int x^n\\,dx = \\dfrac{x^{n+1}}{n+1}$."
+   },
+   {
+    "title": "Apply the power rule",
+    "body": "$6\\cdot\\dfrac{x^6}{6} - 4\\cdot\\dfrac{x^4}{4} + \\dfrac{x^2}{2}$"
+   },
+   {
+    "title": "Simplify",
+    "body": "$x^6 - x^4 + \\dfrac{x^2}{2} + C$"
+   }
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "x^6 - x^4 + x^2/2",
+   "lo": -2,
+   "hi": 2
+  }
+ },
+ {
+  "id": "L1-18",
+  "level": 1,
+  "topic": "Fractional powers",
+  "prompt": "Find the antiderivative.",
+  "q": "\\int \\sqrt[3]{x}\\,dx",
+  "answer": "\\tfrac{3}{4}x^{4/3} + C",
+  "tech": "power-rule",
+  "steps": [
+   {
+    "title": "Rewrite as a power",
+    "body": "$\\sqrt[3]{x} = x^{1/3}$"
+   },
+   {
+    "title": "Power rule",
+    "body": "$\\dfrac{x^{4/3}}{4/3} = \\dfrac{3}{4}x^{4/3}$"
+   }
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "3*x^(4/3)/4",
+   "lo": 0.2,
+   "hi": 5
+  }
+ },
+ {
+  "id": "L1-19",
+  "level": 1,
+  "topic": "Split the fraction",
+  "prompt": "Find the antiderivative.",
+  "q": "\\int \\frac{x^2 - 1}{x^2}\\,dx",
+  "answer": "x + \\dfrac{1}{x} + C",
+  "tech": "power-rule",
+  "steps": [
+   {
+    "title": "Divide each term",
+    "body": "$\\dfrac{x^2 - 1}{x^2} = 1 - x^{-2}$"
+   },
+   {
+    "title": "Integrate",
+    "body": "$x - \\dfrac{x^{-1}}{-1} = x + \\dfrac{1}{x}$"
+   }
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "x + 1/x",
+   "lo": 0.2,
+   "hi": 5
+  }
+ },
+ {
+  "id": "L1-07",
+  "level": 1,
+  "topic": "Exponentials",
+  "prompt": "Find the antiderivative.",
+  "q": "\\int \\left(2e^x + 3\\right)dx",
+  "answer": "2e^x + 3x + C",
+  "tech": "exp-log",
+  "steps": [
+   {
+    "title": "Remember",
+    "body": "$e^x$ is its own derivative, so $\\int e^x\\,dx = e^x$."
+   },
+   {
+    "title": "Integrate term by term",
+    "body": "$2e^x + 3x + C$"
+   }
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "3*x + 2*exp(x)",
+   "lo": -3,
+   "hi": 3
+  }
+ },
+ {
+  "id": "L1-08",
+  "level": 1,
+  "topic": "The 1/x rule",
+  "prompt": "Find the antiderivative.",
+  "q": "\\int \\frac{5}{x}\\,dx",
+  "answer": "5\\ln|x| + C",
+  "tech": "exp-log",
+  "steps": [
+   {
+    "title": "Pull out the constant",
+    "body": "$5\\int \\dfrac{1}{x}\\,dx$"
+   },
+   {
+    "title": "Use the log rule",
+    "body": "$\\int \\dfrac{1}{x}\\,dx = \\ln|x|$, so the answer is $5\\ln|x| + C$."
+   }
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "5*log(x)",
+   "lo": 0.2,
+   "hi": 5
+  }
+ },
+ {
+  "id": "L1-20",
+  "level": 1,
+  "topic": "Exponentials",
+  "prompt": "Find the antiderivative.",
+  "q": "\\int \\left(e^x - \\frac{1}{x}\\right)dx",
+  "answer": "e^x - \\ln|x| + C",
+  "tech": "exp-log",
+  "steps": [
+   {
+    "title": "Two standard results",
+    "body": "$\\int e^x\\,dx = e^x$ and $\\int \\dfrac{1}{x}\\,dx = \\ln|x|$"
+   },
+   {
+    "title": "Combine",
+    "body": "$e^x - \\ln|x| + C$"
+   }
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "exp(x) - log(x)",
+   "lo": 0.2,
+   "hi": 4
+  }
+ },
+ {
+  "id": "L1-21",
+  "level": 1,
+  "topic": "The 1/x rule",
+  "prompt": "Evaluate the integral.",
+  "q": "\\int_1^{e} \\frac{1}{x}\\,dx",
+  "answer": "1",
+  "tech": "exp-log",
+  "steps": [
+   {
+    "title": "Antiderivative",
+    "body": "$\\ln x$ (here $x > 0$)"
+   },
+   {
+    "title": "Evaluate",
+    "body": "$\\ln e - \\ln 1 = 1 - 0 = 1$"
+   }
+  ],
+  "check": {
+   "kind": "val",
+   "value": 1.0
+  }
+ },
+ {
+  "id": "L1-22",
+  "level": 1,
+  "topic": "Exponentials",
+  "prompt": "Find the antiderivative.",
+  "q": "\\int \\left(x + e^x\\right)dx",
+  "answer": "\\dfrac{x^2}{2} + e^x + C",
+  "tech": "exp-log",
+  "steps": [
+   {
+    "title": "Term by term",
+    "body": "$\\int x\\,dx = \\dfrac{x^2}{2}$ and $\\int e^x\\,dx = e^x$"
+   },
+   {
+    "title": "Combine",
+    "body": "$\\dfrac{x^2}{2} + e^x + C$"
+   }
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "x^2/2 + exp(x)",
+   "lo": -2,
+   "hi": 2
+  }
+ },
+ {
+  "id": "L1-09",
+  "level": 1,
+  "topic": "Trig basics",
+  "prompt": "Evaluate the integral.",
+  "q": "\\int_0^{\\pi/2} \\cos x\\,dx",
+  "answer": "1",
+  "tech": "trig-basics",
+  "steps": [
+   {
+    "title": "Antiderivative",
+    "body": "$\\int \\cos x\\,dx = \\sin x$"
+   },
+   {
+    "title": "Evaluate",
+    "body": "$\\sin\\dfrac{\\pi}{2} - \\sin 0 = 1 - 0 = 1$"
+   }
+  ],
+  "check": {
+   "kind": "val",
+   "value": 1.0
+  }
+ },
+ {
+  "id": "L1-10",
+  "level": 1,
+  "topic": "Trig basics",
+  "prompt": "Find the antiderivative.",
+  "q": "\\int \\left(\\sin x + \\cos x\\right)dx",
+  "answer": "\\sin x - \\cos x + C",
+  "tech": "trig-basics",
+  "steps": [
+   {
+    "title": "Know the pair",
+    "body": "$\\int \\sin x\\,dx = -\\cos x$ and $\\int \\cos x\\,dx = \\sin x$"
+   },
+   {
+    "title": "Combine",
+    "body": "$-\\cos x + \\sin x + C$"
+   }
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "sin(x) - cos(x)",
+   "lo": -3,
+   "hi": 3
+  }
+ },
+ {
+  "id": "L1-23",
+  "level": 1,
+  "topic": "Trig basics",
+  "prompt": "Find the antiderivative.",
+  "q": "\\int \\left(3\\cos x - 2\\sin x\\right)dx",
+  "answer": "3\\sin x + 2\\cos x + C",
+  "tech": "trig-basics",
+  "steps": [
+   {
+    "title": "Know the pair",
+    "body": "$\\int \\cos x\\,dx = \\sin x$ and $\\int \\sin x\\,dx = -\\cos x$"
+   },
+   {
+    "title": "Apply with the constants",
+    "body": "$3\\sin x - 2(-\\cos x) = 3\\sin x + 2\\cos x$"
+   }
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "3*sin(x) + 2*cos(x)",
+   "lo": -3,
+   "hi": 3
+  }
+ },
+ {
+  "id": "L1-24",
+  "level": 1,
+  "topic": "Trig basics",
+  "prompt": "Evaluate the integral.",
+  "q": "\\int_0^{\\pi} \\sin x\\,dx",
+  "answer": "2",
+  "tech": "trig-basics",
+  "steps": [
+   {
+    "title": "Antiderivative",
+    "body": "$-\\cos x$"
+   },
+   {
+    "title": "Evaluate",
+    "body": "$-\\cos\\pi - (-\\cos 0) = 1 + 1 = 2$"
+   }
+  ],
+  "check": {
+   "kind": "val",
+   "value": 2.0
+  }
+ },
+ {
+  "id": "L1-05",
+  "level": 1,
+  "topic": "Definite integrals",
+  "prompt": "Evaluate the integral.",
+  "q": "\\int_0^2 x^2\\,dx",
+  "answer": "\\dfrac{8}{3}",
+  "tech": "definite",
+  "steps": [
+   {
+    "title": "Find an antiderivative",
+    "body": "$\\int x^2\\,dx = \\dfrac{x^3}{3}$"
+   },
+   {
+    "title": "Evaluate at the limits",
+    "body": "$\\dfrac{2^3}{3} - \\dfrac{0^3}{3} = \\dfrac{8}{3}$"
+   }
+  ],
+  "check": {
+   "kind": "val",
+   "value": 2.6666666666666665
+  }
+ },
+ {
+  "id": "L1-11",
+  "level": 1,
+  "topic": "Definite integrals",
+  "prompt": "Evaluate the integral.",
+  "q": "\\int_1^4 (2x - 1)\\,dx",
+  "answer": "12",
+  "tech": "definite",
+  "steps": [
+   {
+    "title": "Antiderivative",
+    "body": "$x^2 - x$"
+   },
+   {
+    "title": "Evaluate at the limits",
+    "body": "$(16 - 4) - (1 - 1) = 12$"
+   }
+  ],
+  "check": {
+   "kind": "val",
+   "value": 12.0
+  }
+ },
+ {
   "id": "L1-14",
   "level": 1,
   "topic": "Symmetry",
   "prompt": "Evaluate the integral.",
   "q": "\\int_{-1}^{1} \\left(x^3 + 1\\right)dx",
   "answer": "2",
+  "tech": "definite",
   "steps": [
    {
     "title": "Spot the odd part",
@@ -340,6 +579,7 @@ export const PROBLEMS = [
   "prompt": "Find the area under y = 4 − x² above the x-axis.",
   "q": "\\int_{-2}^{2} \\left(4 - x^2\\right)dx",
   "answer": "\\dfrac{32}{3}",
+  "tech": "definite",
   "steps": [
    {
     "title": "Antiderivative",
@@ -356,27 +596,53 @@ export const PROBLEMS = [
   }
  },
  {
-  "id": "L1-16",
+  "id": "L1-25",
   "level": 1,
-  "topic": "Fractional powers",
-  "prompt": "Find the antiderivative.",
-  "q": "\\int \\frac{1}{\\sqrt{x}}\\,dx",
-  "answer": "2\\sqrt{x} + C",
+  "topic": "Signed area",
+  "prompt": "Evaluate the integral.",
+  "q": "\\int_0^3 \\left(x^2 - 2x\\right)dx",
+  "answer": "0",
+  "tech": "definite",
   "steps": [
    {
-    "title": "Rewrite as a power",
-    "body": "$\\dfrac{1}{\\sqrt{x}} = x^{-1/2}$"
+    "title": "Antiderivative",
+    "body": "$\\dfrac{x^3}{3} - x^2$"
    },
    {
-    "title": "Power rule",
-    "body": "$\\dfrac{x^{1/2}}{1/2} = 2\\sqrt{x}$"
+    "title": "Evaluate",
+    "body": "$(9 - 9) - (0) = 0$"
+   },
+   {
+    "title": "Why zero?",
+    "body": "The curve is below the axis on $(0, 2)$ and above it on $(2, 3)$. The two areas cancel exactly."
    }
   ],
   "check": {
-   "kind": "ind",
-   "F": "2*sqrt(x)",
-   "lo": 0.2,
-   "hi": 5
+   "kind": "val",
+   "value": 0.0
+  }
+ },
+ {
+  "id": "L1-26",
+  "level": 1,
+  "topic": "Definite integrals",
+  "prompt": "Evaluate the integral.",
+  "q": "\\int_1^9 \\frac{1}{\\sqrt{x}}\\,dx",
+  "answer": "4",
+  "tech": "definite",
+  "steps": [
+   {
+    "title": "Antiderivative",
+    "body": "$\\int x^{-1/2}\\,dx = 2\\sqrt{x}$"
+   },
+   {
+    "title": "Evaluate",
+    "body": "$2\\sqrt{9} - 2\\sqrt{1} = 6 - 2 = 4$"
+   }
+  ],
+  "check": {
+   "kind": "val",
+   "value": 4.0
   }
  },
  {
@@ -386,6 +652,7 @@ export const PROBLEMS = [
   "prompt": "Find the antiderivative.",
   "q": "\\int 2x\\left(x^2 + 1\\right)^5 dx",
   "answer": "\\dfrac{(x^2+1)^6}{6} + C",
+  "tech": "u-sub",
   "steps": [
    {
     "title": "Choose u",
@@ -414,6 +681,7 @@ export const PROBLEMS = [
   "prompt": "Find the antiderivative.",
   "q": "\\int \\cos(3x)\\,dx",
   "answer": "\\tfrac{1}{3}\\sin(3x) + C",
+  "tech": "u-sub",
   "steps": [
    {
     "title": "Inner function",
@@ -442,6 +710,7 @@ export const PROBLEMS = [
   "prompt": "Find the antiderivative.",
   "q": "\\int e^{5x}\\,dx",
   "answer": "\\tfrac{1}{5}e^{5x} + C",
+  "tech": "u-sub",
   "steps": [
    {
     "title": "Inner function",
@@ -460,40 +729,13 @@ export const PROBLEMS = [
   }
  },
  {
-  "id": "L2-04",
-  "level": 2,
-  "topic": "Logarithms",
-  "prompt": "Find the antiderivative.",
-  "q": "\\int \\frac{1}{2x + 1}\\,dx",
-  "answer": "\\tfrac{1}{2}\\ln|2x+1| + C",
-  "steps": [
-   {
-    "title": "Substitute",
-    "body": "Let $u = 2x + 1$, so $dx = \\dfrac{du}{2}$."
-   },
-   {
-    "title": "Log rule",
-    "body": "$\\dfrac{1}{2}\\int \\dfrac{du}{u} = \\dfrac{1}{2}\\ln|u|$"
-   },
-   {
-    "title": "Back to x",
-    "body": "$\\dfrac{1}{2}\\ln|2x + 1| + C$"
-   }
-  ],
-  "check": {
-   "kind": "ind",
-   "F": "log(2*x + 1)/2",
-   "lo": 0.1,
-   "hi": 5
-  }
- },
- {
   "id": "L2-05",
   "level": 2,
   "topic": "u-substitution",
   "prompt": "Find the antiderivative.",
   "q": "\\int x e^{x^2}\\,dx",
   "answer": "\\tfrac{1}{2}e^{x^2} + C",
+  "tech": "u-sub",
   "steps": [
    {
     "title": "Choose u",
@@ -522,6 +764,7 @@ export const PROBLEMS = [
   "prompt": "Find the antiderivative.",
   "q": "\\int \\sin x \\cos x\\,dx",
   "answer": "\\dfrac{\\sin^2 x}{2} + C",
+  "tech": "u-sub",
   "steps": [
    {
     "title": "Choose u",
@@ -544,118 +787,13 @@ export const PROBLEMS = [
   }
  },
  {
-  "id": "L2-07",
-  "level": 2,
-  "topic": "Trig integrals",
-  "prompt": "Find the antiderivative.",
-  "q": "\\int \\tan x\\,dx",
-  "answer": "\\ln|\\sec x| + C",
-  "steps": [
-   {
-    "title": "Write as sine over cosine",
-    "body": "$\\tan x = \\dfrac{\\sin x}{\\cos x}$"
-   },
-   {
-    "title": "Substitute",
-    "body": "Let $u = \\cos x$, so $du = -\\sin x\\,dx$: $\\;-\\int \\dfrac{du}{u} = -\\ln|u|$"
-   },
-   {
-    "title": "Back to x",
-    "body": "$-\\ln|\\cos x| + C = \\ln|\\sec x| + C$"
-   }
-  ],
-  "check": {
-   "kind": "ind",
-   "F": "-log(cos(x))",
-   "lo": -1.2,
-   "hi": 1.2
-  }
- },
- {
-  "id": "L2-08",
-  "level": 2,
-  "topic": "Logarithms",
-  "prompt": "Find the antiderivative.",
-  "q": "\\int \\frac{x}{x^2 + 4}\\,dx",
-  "answer": "\\tfrac{1}{2}\\ln\\left(x^2+4\\right) + C",
-  "steps": [
-   {
-    "title": "Spot the derivative",
-    "body": "The top is half the derivative of the bottom: $\\dfrac{d}{dx}(x^2+4) = 2x$."
-   },
-   {
-    "title": "Substitute",
-    "body": "Let $u = x^2 + 4$: $\\;\\dfrac{1}{2}\\int \\dfrac{du}{u} = \\dfrac{1}{2}\\ln u$"
-   },
-   {
-    "title": "Back to x",
-    "body": "$\\dfrac{1}{2}\\ln\\left(x^2 + 4\\right) + C$"
-   }
-  ],
-  "check": {
-   "kind": "ind",
-   "F": "log(x^2 + 4)/2",
-   "lo": -3,
-   "hi": 3
-  }
- },
- {
-  "id": "L2-09",
-  "level": 2,
-  "topic": "Trig integrals",
-  "prompt": "Find the antiderivative.",
-  "q": "\\int \\sec^2(2x)\\,dx",
-  "answer": "\\tfrac{1}{2}\\tan(2x) + C",
-  "steps": [
-   {
-    "title": "Know the derivative",
-    "body": "$\\dfrac{d}{dx}\\tan x = \\sec^2 x$"
-   },
-   {
-    "title": "Adjust for the 2x",
-    "body": "$\\dfrac{1}{2}\\tan(2x) + C$"
-   }
-  ],
-  "check": {
-   "kind": "ind",
-   "F": "tan(2*x)/2",
-   "lo": -0.7,
-   "hi": 0.7
-  }
- },
- {
-  "id": "L2-10",
-  "level": 2,
-  "topic": "Definite substitution",
-  "prompt": "Evaluate the integral.",
-  "q": "\\int_0^1 x\\sqrt{1 - x^2}\\,dx",
-  "answer": "\\dfrac{1}{3}",
-  "steps": [
-   {
-    "title": "Choose u",
-    "body": "Let $u = 1 - x^2$, so $x\\,dx = -\\dfrac{du}{2}$. When $x = 0$, $u = 1$; when $x = 1$, $u = 0$."
-   },
-   {
-    "title": "Rewrite",
-    "body": "$-\\dfrac{1}{2}\\int_1^0 u^{1/2}\\,du = \\dfrac{1}{2}\\int_0^1 u^{1/2}\\,du$"
-   },
-   {
-    "title": "Evaluate",
-    "body": "$\\dfrac{1}{2}\\cdot\\dfrac{2}{3}u^{3/2}\\Big|_0^1 = \\dfrac{1}{3}$"
-   }
-  ],
-  "check": {
-   "kind": "val",
-   "value": 0.3333333333333333
-  }
- },
- {
   "id": "L2-11",
   "level": 2,
   "topic": "u-substitution",
   "prompt": "Find the antiderivative.",
   "q": "\\int \\frac{\\ln x}{x}\\,dx",
   "answer": "\\dfrac{(\\ln x)^2}{2} + C",
+  "tech": "u-sub",
   "steps": [
    {
     "title": "Choose u",
@@ -678,12 +816,295 @@ export const PROBLEMS = [
   }
  },
  {
+  "id": "L2-17",
+  "level": 2,
+  "topic": "u-substitution",
+  "prompt": "Find the antiderivative.",
+  "q": "\\int x^2\\left(x^3 + 1\\right)^4 dx",
+  "answer": "\\dfrac{(x^3+1)^5}{15} + C",
+  "tech": "u-sub",
+  "steps": [
+   {
+    "title": "Choose u",
+    "body": "Let $u = x^3 + 1$, so $du = 3x^2\\,dx$ and $x^2\\,dx = \\dfrac{du}{3}$."
+   },
+   {
+    "title": "Integrate",
+    "body": "$\\dfrac{1}{3}\\int u^4\\,du = \\dfrac{u^5}{15}$"
+   },
+   {
+    "title": "Back to x",
+    "body": "$\\dfrac{(x^3+1)^5}{15} + C$"
+   }
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "(x^3 + 1)^5/15",
+   "lo": -1.2,
+   "hi": 1.2
+  }
+ },
+ {
+  "id": "L2-18",
+  "level": 2,
+  "topic": "u-substitution",
+  "prompt": "Find the antiderivative.",
+  "q": "\\int \\cos x\\, e^{\\sin x}\\,dx",
+  "answer": "e^{\\sin x} + C",
+  "tech": "u-sub",
+  "steps": [
+   {
+    "title": "Choose u",
+    "body": "Let $u = \\sin x$, so $du = \\cos x\\,dx$."
+   },
+   {
+    "title": "Integrate",
+    "body": "$\\int e^u\\,du = e^u$"
+   },
+   {
+    "title": "Back to x",
+    "body": "$e^{\\sin x} + C$"
+   }
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "exp(sin(x))",
+   "lo": -3,
+   "hi": 3
+  }
+ },
+ {
+  "id": "L2-19",
+  "level": 2,
+  "topic": "u-substitution",
+  "prompt": "Find the antiderivative.",
+  "q": "\\int \\frac{x}{\\sqrt{x^2 + 1}}\\,dx",
+  "answer": "\\sqrt{x^2+1} + C",
+  "tech": "u-sub",
+  "steps": [
+   {
+    "title": "Choose u",
+    "body": "Let $u = x^2 + 1$, so $x\\,dx = \\dfrac{du}{2}$."
+   },
+   {
+    "title": "Integrate",
+    "body": "$\\dfrac{1}{2}\\int u^{-1/2}\\,du = u^{1/2}$"
+   },
+   {
+    "title": "Back to x",
+    "body": "$\\sqrt{x^2 + 1} + C$"
+   }
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "sqrt(x^2 + 1)",
+   "lo": -3,
+   "hi": 3
+  }
+ },
+ {
+  "id": "L2-04",
+  "level": 2,
+  "topic": "Logarithms",
+  "prompt": "Find the antiderivative.",
+  "q": "\\int \\frac{1}{2x + 1}\\,dx",
+  "answer": "\\tfrac{1}{2}\\ln|2x+1| + C",
+  "tech": "log-rule",
+  "steps": [
+   {
+    "title": "Substitute",
+    "body": "Let $u = 2x + 1$, so $dx = \\dfrac{du}{2}$."
+   },
+   {
+    "title": "Log rule",
+    "body": "$\\dfrac{1}{2}\\int \\dfrac{du}{u} = \\dfrac{1}{2}\\ln|u|$"
+   },
+   {
+    "title": "Back to x",
+    "body": "$\\dfrac{1}{2}\\ln|2x + 1| + C$"
+   }
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "log(2*x + 1)/2",
+   "lo": 0.1,
+   "hi": 5
+  }
+ },
+ {
+  "id": "L2-08",
+  "level": 2,
+  "topic": "Logarithms",
+  "prompt": "Find the antiderivative.",
+  "q": "\\int \\frac{x}{x^2 + 4}\\,dx",
+  "answer": "\\tfrac{1}{2}\\ln\\left(x^2+4\\right) + C",
+  "tech": "log-rule",
+  "steps": [
+   {
+    "title": "Spot the derivative",
+    "body": "The top is half the derivative of the bottom: $\\dfrac{d}{dx}(x^2+4) = 2x$."
+   },
+   {
+    "title": "Substitute",
+    "body": "Let $u = x^2 + 4$: $\\;\\dfrac{1}{2}\\int \\dfrac{du}{u} = \\dfrac{1}{2}\\ln u$"
+   },
+   {
+    "title": "Back to x",
+    "body": "$\\dfrac{1}{2}\\ln\\left(x^2 + 4\\right) + C$"
+   }
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "log(x^2 + 4)/2",
+   "lo": -3,
+   "hi": 3
+  }
+ },
+ {
+  "id": "L2-16",
+  "level": 2,
+  "topic": "Logarithms",
+  "prompt": "Find the antiderivative.",
+  "q": "\\int \\frac{e^x}{1 + e^x}\\,dx",
+  "answer": "\\ln\\left(1 + e^x\\right) + C",
+  "tech": "log-rule",
+  "steps": [
+   {
+    "title": "Spot the derivative",
+    "body": "The top is exactly the derivative of the bottom."
+   },
+   {
+    "title": "Substitute",
+    "body": "Let $u = 1 + e^x$: $\\;\\int \\dfrac{du}{u} = \\ln u$"
+   },
+   {
+    "title": "Back to x",
+    "body": "$\\ln\\left(1 + e^x\\right) + C$"
+   }
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "log(exp(x) + 1)",
+   "lo": -3,
+   "hi": 3
+  }
+ },
+ {
+  "id": "L2-20",
+  "level": 2,
+  "topic": "Logarithms",
+  "prompt": "Find the antiderivative.",
+  "q": "\\int \\frac{2x + 3}{x^2 + 3x + 1}\\,dx",
+  "answer": "\\ln\\left|x^2 + 3x + 1\\right| + C",
+  "tech": "log-rule",
+  "steps": [
+   {
+    "title": "Spot the derivative",
+    "body": "$\\dfrac{d}{dx}\\left(x^2 + 3x + 1\\right) = 2x + 3$, exactly the top."
+   },
+   {
+    "title": "Use the log rule",
+    "body": "$\\int \\dfrac{f'(x)}{f(x)}\\,dx = \\ln|f(x)|$"
+   },
+   {
+    "title": "Answer",
+    "body": "$\\ln\\left|x^2 + 3x + 1\\right| + C$"
+   }
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "log(x^2 + 3*x + 1)",
+   "lo": 0.1,
+   "hi": 4
+  }
+ },
+ {
+  "id": "L2-21",
+  "level": 2,
+  "topic": "Logarithms",
+  "prompt": "Find the antiderivative.",
+  "q": "\\int \\cot x\\,dx",
+  "answer": "\\ln|\\sin x| + C",
+  "tech": "log-rule",
+  "steps": [
+   {
+    "title": "Write as cosine over sine",
+    "body": "$\\cot x = \\dfrac{\\cos x}{\\sin x}$, and the top is the derivative of the bottom."
+   },
+   {
+    "title": "Log rule",
+    "body": "$\\ln|\\sin x| + C$"
+   }
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "log(sin(x))",
+   "lo": 0.2,
+   "hi": 3
+  }
+ },
+ {
+  "id": "L2-07",
+  "level": 2,
+  "topic": "Trig integrals",
+  "prompt": "Find the antiderivative.",
+  "q": "\\int \\tan x\\,dx",
+  "answer": "\\ln|\\sec x| + C",
+  "tech": "trig-identities",
+  "steps": [
+   {
+    "title": "Write as sine over cosine",
+    "body": "$\\tan x = \\dfrac{\\sin x}{\\cos x}$"
+   },
+   {
+    "title": "Substitute",
+    "body": "Let $u = \\cos x$, so $du = -\\sin x\\,dx$: $\\;-\\int \\dfrac{du}{u} = -\\ln|u|$"
+   },
+   {
+    "title": "Back to x",
+    "body": "$-\\ln|\\cos x| + C = \\ln|\\sec x| + C$"
+   }
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "-log(cos(x))",
+   "lo": -1.2,
+   "hi": 1.2
+  }
+ },
+ {
+  "id": "L2-09",
+  "level": 2,
+  "topic": "Trig integrals",
+  "prompt": "Find the antiderivative.",
+  "q": "\\int \\sec^2(2x)\\,dx",
+  "answer": "\\tfrac{1}{2}\\tan(2x) + C",
+  "tech": "trig-identities",
+  "steps": [
+   {
+    "title": "Know the derivative",
+    "body": "$\\dfrac{d}{dx}\\tan x = \\sec^2 x$"
+   },
+   {
+    "title": "Adjust for the 2x",
+    "body": "$\\dfrac{1}{2}\\tan(2x) + C$"
+   }
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "tan(2*x)/2",
+   "lo": -0.7,
+   "hi": 0.7
+  }
+ },
+ {
   "id": "L2-12",
   "level": 2,
   "topic": "Double-angle identity",
   "prompt": "Find the antiderivative.",
   "q": "\\int \\sin^2 x\\,dx",
   "answer": "\\dfrac{x}{2} - \\dfrac{\\sin 2x}{4} + C",
+  "tech": "trig-identities",
   "steps": [
    {
     "title": "Use the identity",
@@ -702,12 +1123,63 @@ export const PROBLEMS = [
   }
  },
  {
+  "id": "L2-22",
+  "level": 2,
+  "topic": "Double-angle identity",
+  "prompt": "Find the antiderivative.",
+  "q": "\\int \\cos^2 x\\,dx",
+  "answer": "\\dfrac{x}{2} + \\dfrac{\\sin 2x}{4} + C",
+  "tech": "trig-identities",
+  "steps": [
+   {
+    "title": "Use the identity",
+    "body": "$\\cos^2 x = \\dfrac{1 + \\cos 2x}{2}$"
+   },
+   {
+    "title": "Integrate",
+    "body": "$\\dfrac{x}{2} + \\dfrac{\\sin 2x}{4} + C$"
+   }
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "x/2 + sin(2*x)/4",
+   "lo": -3,
+   "hi": 3
+  }
+ },
+ {
+  "id": "L2-23",
+  "level": 2,
+  "topic": "Trig integrals",
+  "prompt": "Find the antiderivative.",
+  "q": "\\int \\sec x\\tan x\\,dx",
+  "answer": "\\sec x + C",
+  "tech": "trig-identities",
+  "steps": [
+   {
+    "title": "Know the derivative",
+    "body": "$\\dfrac{d}{dx}\\sec x = \\sec x\\tan x$"
+   },
+   {
+    "title": "So",
+    "body": "$\\sec x + C$"
+   }
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "1/cos(x)",
+   "lo": -1.2,
+   "hi": 1.2
+  }
+ },
+ {
   "id": "L2-13",
   "level": 2,
   "topic": "Inverse trig",
   "prompt": "Find the antiderivative.",
   "q": "\\int \\frac{1}{1 + x^2}\\,dx",
   "answer": "\\arctan x + C",
+  "tech": "inverse-trig",
   "steps": [
    {
     "title": "Recognise the derivative",
@@ -732,6 +1204,7 @@ export const PROBLEMS = [
   "prompt": "Evaluate the integral.",
   "q": "\\int_0^{1/2} \\frac{1}{\\sqrt{1 - x^2}}\\,dx",
   "answer": "\\dfrac{\\pi}{6}",
+  "tech": "inverse-trig",
   "steps": [
    {
     "title": "Recognise the derivative",
@@ -748,12 +1221,98 @@ export const PROBLEMS = [
   }
  },
  {
+  "id": "L2-24",
+  "level": 2,
+  "topic": "Inverse trig",
+  "prompt": "Find the antiderivative.",
+  "q": "\\int \\frac{1}{4 + x^2}\\,dx",
+  "answer": "\\tfrac{1}{2}\\arctan\\dfrac{x}{2} + C",
+  "tech": "inverse-trig",
+  "steps": [
+   {
+    "title": "Factor out the 4",
+    "body": "$\\dfrac{1}{4}\\int \\dfrac{dx}{1 + (x/2)^2}$"
+   },
+   {
+    "title": "Substitute",
+    "body": "Let $u = \\dfrac{x}{2}$, $dx = 2\\,du$: $\\;\\dfrac{1}{2}\\int \\dfrac{du}{1+u^2} = \\dfrac{1}{2}\\arctan u$"
+   },
+   {
+    "title": "Back to x",
+    "body": "$\\dfrac{1}{2}\\arctan\\dfrac{x}{2} + C$"
+   }
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "atan(x/2)/2",
+   "lo": -3,
+   "hi": 3
+  }
+ },
+ {
+  "id": "L2-25",
+  "level": 2,
+  "topic": "Inverse trig",
+  "prompt": "Find the antiderivative.",
+  "q": "\\int \\frac{1}{\\sqrt{9 - x^2}}\\,dx",
+  "answer": "\\arcsin\\dfrac{x}{3} + C",
+  "tech": "inverse-trig",
+  "steps": [
+   {
+    "title": "Factor out the 9",
+    "body": "$\\dfrac{1}{3}\\int \\dfrac{dx}{\\sqrt{1 - (x/3)^2}}$"
+   },
+   {
+    "title": "Substitute",
+    "body": "Let $u = \\dfrac{x}{3}$, $dx = 3\\,du$: $\\;\\int \\dfrac{du}{\\sqrt{1-u^2}} = \\arcsin u$"
+   },
+   {
+    "title": "Back to x",
+    "body": "$\\arcsin\\dfrac{x}{3} + C$"
+   }
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "asin(x/3)",
+   "lo": -2.5,
+   "hi": 2.5
+  }
+ },
+ {
+  "id": "L2-10",
+  "level": 2,
+  "topic": "Definite substitution",
+  "prompt": "Evaluate the integral.",
+  "q": "\\int_0^1 x\\sqrt{1 - x^2}\\,dx",
+  "answer": "\\dfrac{1}{3}",
+  "tech": "area",
+  "steps": [
+   {
+    "title": "Choose u",
+    "body": "Let $u = 1 - x^2$, so $x\\,dx = -\\dfrac{du}{2}$. When $x = 0$, $u = 1$; when $x = 1$, $u = 0$."
+   },
+   {
+    "title": "Rewrite",
+    "body": "$-\\dfrac{1}{2}\\int_1^0 u^{1/2}\\,du = \\dfrac{1}{2}\\int_0^1 u^{1/2}\\,du$"
+   },
+   {
+    "title": "Evaluate",
+    "body": "$\\dfrac{1}{2}\\cdot\\dfrac{2}{3}u^{3/2}\\Big|_0^1 = \\dfrac{1}{3}$"
+   }
+  ],
+  "check": {
+   "kind": "val",
+   "value": 0.3333333333333333
+  }
+ },
+ {
   "id": "L2-15",
   "level": 2,
   "topic": "Area between curves",
   "prompt": "Find the area enclosed between y = x and y = x².",
   "q": "\\int_0^1 \\left(x - x^2\\right)dx",
   "answer": "\\dfrac{1}{6}",
+  "tech": "area",
   "steps": [
    {
     "title": "Find where they meet",
@@ -770,31 +1329,26 @@ export const PROBLEMS = [
   }
  },
  {
-  "id": "L2-16",
+  "id": "L2-26",
   "level": 2,
-  "topic": "Logarithms",
-  "prompt": "Find the antiderivative.",
-  "q": "\\int \\frac{e^x}{1 + e^x}\\,dx",
-  "answer": "\\ln\\left(1 + e^x\\right) + C",
+  "topic": "Area between curves",
+  "prompt": "Find the area enclosed between y = x² and y = 2x.",
+  "q": "\\int_0^2 \\left(2x - x^2\\right)dx",
+  "answer": "\\dfrac{4}{3}",
+  "tech": "area",
   "steps": [
    {
-    "title": "Spot the derivative",
-    "body": "The top is exactly the derivative of the bottom."
+    "title": "Find where they meet",
+    "body": "$x^2 = 2x$ at $x = 0$ and $x = 2$. In between, $2x$ is on top."
    },
    {
-    "title": "Substitute",
-    "body": "Let $u = 1 + e^x$: $\\;\\int \\dfrac{du}{u} = \\ln u$"
-   },
-   {
-    "title": "Back to x",
-    "body": "$\\ln\\left(1 + e^x\\right) + C$"
+    "title": "Integrate top minus bottom",
+    "body": "$x^2 - \\dfrac{x^3}{3}\\Big|_0^2 = 4 - \\dfrac{8}{3} = \\dfrac{4}{3}$"
    }
   ],
   "check": {
-   "kind": "ind",
-   "F": "log(exp(x) + 1)",
-   "lo": -3,
-   "hi": 3
+   "kind": "val",
+   "value": 1.3333333333333333
   }
  },
  {
@@ -804,6 +1358,7 @@ export const PROBLEMS = [
   "prompt": "Find the antiderivative.",
   "q": "\\int x e^x\\,dx",
   "answer": "e^x(x - 1) + C",
+  "tech": "parts",
   "steps": [
    {
     "title": "Choose u and dv",
@@ -832,6 +1387,7 @@ export const PROBLEMS = [
   "prompt": "Find the antiderivative.",
   "q": "\\int x\\cos x\\,dx",
   "answer": "x\\sin x + \\cos x + C",
+  "tech": "parts",
   "steps": [
    {
     "title": "Choose u and dv",
@@ -860,6 +1416,7 @@ export const PROBLEMS = [
   "prompt": "Find the antiderivative.",
   "q": "\\int \\ln x\\,dx",
   "answer": "x\\ln x - x + C",
+  "tech": "parts",
   "steps": [
    {
     "title": "A hidden dv",
@@ -888,6 +1445,7 @@ export const PROBLEMS = [
   "prompt": "Find the antiderivative.",
   "q": "\\int x^2 e^x\\,dx",
   "answer": "e^x\\left(x^2 - 2x + 2\\right) + C",
+  "tech": "parts",
   "steps": [
    {
     "title": "First round",
@@ -916,6 +1474,7 @@ export const PROBLEMS = [
   "prompt": "Find the antiderivative.",
   "q": "\\int e^x \\sin x\\,dx",
   "answer": "\\dfrac{e^x(\\sin x - \\cos x)}{2} + C",
+  "tech": "parts",
   "steps": [
    {
     "title": "First round",
@@ -948,6 +1507,7 @@ export const PROBLEMS = [
   "prompt": "Find the antiderivative.",
   "q": "\\int \\arctan x\\,dx",
   "answer": "x\\arctan x - \\tfrac{1}{2}\\ln\\left(1+x^2\\right) + C",
+  "tech": "parts",
   "steps": [
    {
     "title": "Choose u and dv",
@@ -970,12 +1530,150 @@ export const PROBLEMS = [
   }
  },
  {
+  "id": "L3-16",
+  "level": 3,
+  "topic": "Definite by parts",
+  "prompt": "Evaluate the integral.",
+  "q": "\\int_0^{\\pi} x\\sin x\\,dx",
+  "answer": "\\pi",
+  "tech": "parts",
+  "steps": [
+   {
+    "title": "Parts",
+    "body": "$u = x,\\; dv = \\sin x\\,dx \\Rightarrow v = -\\cos x$"
+   },
+   {
+    "title": "Antiderivative",
+    "body": "$-x\\cos x + \\int \\cos x\\,dx = -x\\cos x + \\sin x$"
+   },
+   {
+    "title": "Evaluate",
+    "body": "$(-\\pi\\cos\\pi + \\sin\\pi) - (0) = \\pi$"
+   }
+  ],
+  "check": {
+   "kind": "val",
+   "value": 3.141592653589793
+  }
+ },
+ {
+  "id": "L3-17",
+  "level": 3,
+  "topic": "Integration by parts",
+  "prompt": "Find the antiderivative.",
+  "q": "\\int x^2\\ln x\\,dx",
+  "answer": "\\dfrac{x^3\\ln x}{3} - \\dfrac{x^3}{9} + C",
+  "tech": "parts",
+  "steps": [
+   {
+    "title": "Choose u and dv",
+    "body": "$u = \\ln x,\\; dv = x^2 dx \\Rightarrow du = \\dfrac{dx}{x},\\; v = \\dfrac{x^3}{3}$"
+   },
+   {
+    "title": "Apply the formula",
+    "body": "$\\dfrac{x^3\\ln x}{3} - \\int \\dfrac{x^2}{3}\\,dx$"
+   },
+   {
+    "title": "Finish",
+    "body": "$\\dfrac{x^3\\ln x}{3} - \\dfrac{x^3}{9} + C$"
+   }
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "x^3*log(x)/3 - x^3/9",
+   "lo": 0.2,
+   "hi": 4
+  }
+ },
+ {
+  "id": "L3-19",
+  "level": 3,
+  "topic": "Integration by parts",
+  "prompt": "Find the antiderivative.",
+  "q": "\\int x e^{-x}\\,dx",
+  "answer": "-e^{-x}(x + 1) + C",
+  "tech": "parts",
+  "steps": [
+   {
+    "title": "Choose u and dv",
+    "body": "$u = x,\\; dv = e^{-x}dx \\Rightarrow du = dx,\\; v = -e^{-x}$"
+   },
+   {
+    "title": "Apply the formula",
+    "body": "$-x e^{-x} + \\int e^{-x}\\,dx = -x e^{-x} - e^{-x}$"
+   },
+   {
+    "title": "Factor",
+    "body": "$-e^{-x}(x + 1) + C$"
+   }
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "-(x + 1)*exp(-x)",
+   "lo": -2,
+   "hi": 3
+  }
+ },
+ {
+  "id": "L3-20",
+  "level": 3,
+  "topic": "Integration by parts",
+  "prompt": "Find the antiderivative.",
+  "q": "\\int x\\sec^2 x\\,dx",
+  "answer": "x\\tan x + \\ln|\\cos x| + C",
+  "tech": "parts",
+  "steps": [
+   {
+    "title": "Choose u and dv",
+    "body": "$u = x,\\; dv = \\sec^2 x\\,dx \\Rightarrow du = dx,\\; v = \\tan x$"
+   },
+   {
+    "title": "Apply the formula",
+    "body": "$x\\tan x - \\int \\tan x\\,dx$"
+   },
+   {
+    "title": "Finish",
+    "body": "$\\int \\tan x\\,dx = -\\ln|\\cos x|$, so the answer is $x\\tan x + \\ln|\\cos x| + C$."
+   }
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "x*tan(x) + log(cos(x))",
+   "lo": -1.2,
+   "hi": 1.2
+  }
+ },
+ {
+  "id": "L3-21",
+  "level": 3,
+  "topic": "Definite by parts",
+  "prompt": "Evaluate the integral.",
+  "q": "\\int_1^{e} \\ln x\\,dx",
+  "answer": "1",
+  "tech": "parts",
+  "steps": [
+   {
+    "title": "Antiderivative by parts",
+    "body": "$u = \\ln x,\\; dv = dx$ gives $x\\ln x - x$."
+   },
+   {
+    "title": "Evaluate",
+    "body": "$(e\\cdot 1 - e) - (1\\cdot 0 - 1) = 0 + 1 = 1$"
+   }
+  ],
+  "check": {
+   "kind": "val",
+   "value": 1.0
+  }
+ },
+ {
   "id": "L3-07",
   "level": 3,
   "topic": "Trig powers",
   "prompt": "Find the antiderivative.",
   "q": "\\int \\sin^3 x\\,dx",
   "answer": "-\\cos x + \\dfrac{\\cos^3 x}{3} + C",
+  "tech": "trig-powers",
   "steps": [
    {
     "title": "Peel off one sine",
@@ -1004,6 +1702,7 @@ export const PROBLEMS = [
   "prompt": "Find the antiderivative.",
   "q": "\\int \\sin^2 x\\cos^2 x\\,dx",
   "answer": "\\dfrac{x}{8} - \\dfrac{\\sin 4x}{32} + C",
+  "tech": "trig-powers",
   "steps": [
    {
     "title": "Use a double angle",
@@ -1032,6 +1731,7 @@ export const PROBLEMS = [
   "prompt": "Find the antiderivative.",
   "q": "\\int \\sec^3 x\\,dx",
   "answer": "\\tfrac{1}{2}\\left(\\sec x\\tan x + \\ln|\\sec x + \\tan x|\\right) + C",
+  "tech": "trig-powers",
   "steps": [
    {
     "title": "Parts",
@@ -1058,12 +1758,125 @@ export const PROBLEMS = [
   }
  },
  {
+  "id": "L3-18",
+  "level": 3,
+  "topic": "Half-angle identity",
+  "prompt": "Find the antiderivative.",
+  "q": "\\int \\frac{1}{1 + \\cos x}\\,dx",
+  "answer": "\\tan\\dfrac{x}{2} + C",
+  "tech": "trig-powers",
+  "steps": [
+   {
+    "title": "Half-angle identity",
+    "body": "$1 + \\cos x = 2\\cos^2\\dfrac{x}{2}$"
+   },
+   {
+    "title": "Rewrite",
+    "body": "$\\dfrac{1}{2}\\int \\sec^2\\dfrac{x}{2}\\,dx$"
+   },
+   {
+    "title": "Integrate",
+    "body": "$\\tan\\dfrac{x}{2} + C$"
+   }
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "tan(x/2)",
+   "lo": -2.5,
+   "hi": 2.5
+  }
+ },
+ {
+  "id": "L3-22",
+  "level": 3,
+  "topic": "Trig powers",
+  "prompt": "Find the antiderivative.",
+  "q": "\\int \\cos^3 x\\,dx",
+  "answer": "\\sin x - \\dfrac{\\sin^3 x}{3} + C",
+  "tech": "trig-powers",
+  "steps": [
+   {
+    "title": "Peel off one cosine",
+    "body": "$\\cos^3 x = \\left(1 - \\sin^2 x\\right)\\cos x$"
+   },
+   {
+    "title": "Substitute",
+    "body": "Let $u = \\sin x$: $\\;\\int (1 - u^2)\\,du = u - \\dfrac{u^3}{3}$"
+   },
+   {
+    "title": "Back to x",
+    "body": "$\\sin x - \\dfrac{\\sin^3 x}{3} + C$"
+   }
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "-sin(x)^3/3 + sin(x)",
+   "lo": -3,
+   "hi": 3
+  }
+ },
+ {
+  "id": "L3-23",
+  "level": 3,
+  "topic": "Trig powers",
+  "prompt": "Find the antiderivative.",
+  "q": "\\int \\tan^2 x\\,dx",
+  "answer": "\\tan x - x + C",
+  "tech": "trig-powers",
+  "steps": [
+   {
+    "title": "Use the Pythagorean identity",
+    "body": "$\\tan^2 x = \\sec^2 x - 1$"
+   },
+   {
+    "title": "Integrate",
+    "body": "$\\tan x - x + C$"
+   }
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "-x + tan(x)",
+   "lo": -1.2,
+   "hi": 1.2
+  }
+ },
+ {
+  "id": "L3-24",
+  "level": 3,
+  "topic": "Trig powers",
+  "prompt": "Find the antiderivative.",
+  "q": "\\int \\sin^3 x\\cos^2 x\\,dx",
+  "answer": "\\dfrac{\\cos^5 x}{5} - \\dfrac{\\cos^3 x}{3} + C",
+  "tech": "trig-powers",
+  "steps": [
+   {
+    "title": "Peel off one sine",
+    "body": "$\\sin^3 x\\cos^2 x = \\left(1 - \\cos^2 x\\right)\\cos^2 x\\,\\sin x$"
+   },
+   {
+    "title": "Substitute",
+    "body": "Let $u = \\cos x$, $du = -\\sin x\\,dx$: $\\;-\\int \\left(u^2 - u^4\\right)du = -\\dfrac{u^3}{3} + \\dfrac{u^5}{5}$"
+   },
+   {
+    "title": "Back to x",
+    "body": "$-\\dfrac{\\cos^3 x}{3} + \\dfrac{\\cos^5 x}{5} + C$"
+   }
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "cos(x)^5/5 - cos(x)^3/3",
+   "lo": -3,
+   "hi": 3
+  }
+ },
+ {
   "id": "L3-10",
   "level": 3,
   "topic": "Partial fractions",
   "prompt": "Find the antiderivative.",
   "q": "\\int \\frac{1}{x^2 - 1}\\,dx",
   "answer": "\\tfrac{1}{2}\\ln\\left|\\dfrac{x-1}{x+1}\\right| + C",
+  "tech": "partial-fractions",
   "steps": [
    {
     "title": "Factor and split",
@@ -1092,6 +1905,7 @@ export const PROBLEMS = [
   "prompt": "Find the antiderivative.",
   "q": "\\int \\frac{3x + 5}{(x+1)(x+2)}\\,dx",
   "answer": "2\\ln|x+1| + \\ln|x+2| + C",
+  "tech": "partial-fractions",
   "steps": [
    {
     "title": "Set up",
@@ -1120,6 +1934,7 @@ export const PROBLEMS = [
   "prompt": "Find the antiderivative.",
   "q": "\\int \\frac{1}{x\\left(x^2 + 1\\right)}\\,dx",
   "answer": "\\ln|x| - \\tfrac{1}{2}\\ln\\left(x^2+1\\right) + C",
+  "tech": "partial-fractions",
   "steps": [
    {
     "title": "Set up",
@@ -1142,12 +1957,96 @@ export const PROBLEMS = [
   }
  },
  {
+  "id": "L3-25",
+  "level": 3,
+  "topic": "Partial fractions",
+  "prompt": "Find the antiderivative.",
+  "q": "\\int \\frac{1}{x(x + 1)}\\,dx",
+  "answer": "\\ln\\left|\\dfrac{x}{x+1}\\right| + C",
+  "tech": "partial-fractions",
+  "steps": [
+   {
+    "title": "Split",
+    "body": "$\\dfrac{1}{x(x+1)} = \\dfrac{1}{x} - \\dfrac{1}{x+1}$"
+   },
+   {
+    "title": "Integrate",
+    "body": "$\\ln|x| - \\ln|x + 1| + C = \\ln\\left|\\dfrac{x}{x+1}\\right| + C$"
+   }
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "log(x) - log(x + 1)",
+   "lo": 0.2,
+   "hi": 5
+  }
+ },
+ {
+  "id": "L3-26",
+  "level": 3,
+  "topic": "Partial fractions",
+  "prompt": "Find the antiderivative.",
+  "q": "\\int \\frac{x + 1}{x^2 - 4}\\,dx",
+  "answer": "\\tfrac{3}{4}\\ln|x-2| + \\tfrac{1}{4}\\ln|x+2| + C",
+  "tech": "partial-fractions",
+  "steps": [
+   {
+    "title": "Set up",
+    "body": "$\\dfrac{x+1}{(x-2)(x+2)} = \\dfrac{A}{x-2} + \\dfrac{B}{x+2}$, so $x + 1 = A(x+2) + B(x-2)$."
+   },
+   {
+    "title": "Solve",
+    "body": "$x = 2$: $\\;3 = 4A$, so $A = \\tfrac34$. $\\quad x = -2$: $\\;-1 = -4B$, so $B = \\tfrac14$."
+   },
+   {
+    "title": "Integrate",
+    "body": "$\\dfrac{3}{4}\\ln|x - 2| + \\dfrac{1}{4}\\ln|x + 2| + C$"
+   }
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "3*log(x - 2)/4 + log(x + 2)/4",
+   "lo": 2.5,
+   "hi": 6
+  }
+ },
+ {
+  "id": "L3-27",
+  "level": 3,
+  "topic": "Repeated factors",
+  "prompt": "Find the antiderivative.",
+  "q": "\\int \\frac{2x}{(x + 1)^2}\\,dx",
+  "answer": "2\\ln|x+1| + \\dfrac{2}{x+1} + C",
+  "tech": "partial-fractions",
+  "steps": [
+   {
+    "title": "Set up for a repeated factor",
+    "body": "$\\dfrac{2x}{(x+1)^2} = \\dfrac{A}{x+1} + \\dfrac{B}{(x+1)^2}$, so $2x = A(x+1) + B$."
+   },
+   {
+    "title": "Solve",
+    "body": "Matching $x$ gives $A = 2$; then $x = -1$ gives $B = -2$."
+   },
+   {
+    "title": "Integrate",
+    "body": "$2\\ln|x + 1| + \\dfrac{2}{x + 1} + C$"
+   }
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "2*log(x + 1) + 2/(x + 1)",
+   "lo": 0,
+   "hi": 5
+  }
+ },
+ {
   "id": "L3-13",
   "level": 3,
   "topic": "Trig substitution",
   "prompt": "Find the antiderivative.",
   "q": "\\int \\sqrt{1 - x^2}\\,dx",
   "answer": "\\tfrac{1}{2}\\left(x\\sqrt{1-x^2} + \\arcsin x\\right) + C",
+  "tech": "trig-sub",
   "steps": [
    {
     "title": "Substitute",
@@ -1176,6 +2075,7 @@ export const PROBLEMS = [
   "prompt": "Find the antiderivative.",
   "q": "\\int \\frac{1}{x^2\\sqrt{x^2 + 4}}\\,dx",
   "answer": "-\\dfrac{\\sqrt{x^2+4}}{4x} + C",
+  "tech": "trig-sub",
   "steps": [
    {
     "title": "Substitute",
@@ -1208,6 +2108,7 @@ export const PROBLEMS = [
   "prompt": "Find the antiderivative.",
   "q": "\\int \\frac{1}{x^2 + 4x + 5}\\,dx",
   "answer": "\\arctan(x+2) + C",
+  "tech": "trig-sub",
   "steps": [
    {
     "title": "Complete the square",
@@ -1230,85 +2131,61 @@ export const PROBLEMS = [
   }
  },
  {
-  "id": "L3-16",
+  "id": "L3-28",
   "level": 3,
-  "topic": "Definite by parts",
-  "prompt": "Evaluate the integral.",
-  "q": "\\int_0^{\\pi} x\\sin x\\,dx",
-  "answer": "\\pi",
-  "steps": [
-   {
-    "title": "Parts",
-    "body": "$u = x,\\; dv = \\sin x\\,dx \\Rightarrow v = -\\cos x$"
-   },
-   {
-    "title": "Antiderivative",
-    "body": "$-x\\cos x + \\int \\cos x\\,dx = -x\\cos x + \\sin x$"
-   },
-   {
-    "title": "Evaluate",
-    "body": "$(-\\pi\\cos\\pi + \\sin\\pi) - (0) = \\pi$"
-   }
-  ],
-  "check": {
-   "kind": "val",
-   "value": 3.141592653589793
-  }
- },
- {
-  "id": "L3-17",
-  "level": 3,
-  "topic": "Integration by parts",
+  "topic": "Trig substitution",
   "prompt": "Find the antiderivative.",
-  "q": "\\int x^2\\ln x\\,dx",
-  "answer": "\\dfrac{x^3\\ln x}{3} - \\dfrac{x^3}{9} + C",
+  "q": "\\int \\frac{1}{\\sqrt{x^2 + 1}}\\,dx",
+  "answer": "\\ln\\left(x + \\sqrt{x^2+1}\\right) + C",
+  "tech": "trig-sub",
   "steps": [
    {
-    "title": "Choose u and dv",
-    "body": "$u = \\ln x,\\; dv = x^2 dx \\Rightarrow du = \\dfrac{dx}{x},\\; v = \\dfrac{x^3}{3}$"
+    "title": "Substitute",
+    "body": "Let $x = \\tan\\theta$, $dx = \\sec^2\\theta\\,d\\theta$, $\\sqrt{x^2+1} = \\sec\\theta$."
    },
    {
-    "title": "Apply the formula",
-    "body": "$\\dfrac{x^3\\ln x}{3} - \\int \\dfrac{x^2}{3}\\,dx$"
+    "title": "Simplify",
+    "body": "$\\int \\sec\\theta\\,d\\theta = \\ln|\\sec\\theta + \\tan\\theta|$"
    },
    {
-    "title": "Finish",
-    "body": "$\\dfrac{x^3\\ln x}{3} - \\dfrac{x^3}{9} + C$"
+    "title": "Back to x",
+    "body": "$\\ln\\left(x + \\sqrt{x^2 + 1}\\right) + C$"
    }
   ],
   "check": {
    "kind": "ind",
-   "F": "x^3*log(x)/3 - x^3/9",
-   "lo": 0.2,
-   "hi": 4
+   "F": "log(x + sqrt(x^2 + 1))",
+   "lo": -3,
+   "hi": 3
   }
  },
  {
-  "id": "L3-18",
+  "id": "L3-29",
   "level": 3,
-  "topic": "Half-angle identity",
+  "topic": "Trig substitution",
   "prompt": "Find the antiderivative.",
-  "q": "\\int \\frac{1}{1 + \\cos x}\\,dx",
-  "answer": "\\tan\\dfrac{x}{2} + C",
+  "q": "\\int \\frac{x^2}{\\sqrt{1 - x^2}}\\,dx",
+  "answer": "\\tfrac{1}{2}\\left(\\arcsin x - x\\sqrt{1-x^2}\\right) + C",
+  "tech": "trig-sub",
   "steps": [
    {
-    "title": "Half-angle identity",
-    "body": "$1 + \\cos x = 2\\cos^2\\dfrac{x}{2}$"
+    "title": "Substitute",
+    "body": "Let $x = \\sin\\theta$, $dx = \\cos\\theta\\,d\\theta$, $\\sqrt{1 - x^2} = \\cos\\theta$."
    },
    {
-    "title": "Rewrite",
-    "body": "$\\dfrac{1}{2}\\int \\sec^2\\dfrac{x}{2}\\,dx$"
+    "title": "Simplify",
+    "body": "$\\int \\sin^2\\theta\\,d\\theta = \\dfrac{\\theta}{2} - \\dfrac{\\sin\\theta\\cos\\theta}{2}$"
    },
    {
-    "title": "Integrate",
-    "body": "$\\tan\\dfrac{x}{2} + C$"
+    "title": "Back to x",
+    "body": "$\\dfrac{1}{2}\\left(\\arcsin x - x\\sqrt{1 - x^2}\\right) + C$"
    }
   ],
   "check": {
    "kind": "ind",
-   "F": "tan(x/2)",
-   "lo": -2.5,
-   "hi": 2.5
+   "F": "-x*sqrt(1 - x^2)/2 + asin(x)/2",
+   "lo": -0.9,
+   "hi": 0.9
   }
  },
  {
@@ -1318,6 +2195,7 @@ export const PROBLEMS = [
   "prompt": "Evaluate the integral.",
   "q": "\\int_1^{\\infty} \\frac{1}{x^2}\\,dx",
   "answer": "1",
+  "tech": "improper",
   "steps": [
    {
     "title": "Write as a limit",
@@ -1338,38 +2216,13 @@ export const PROBLEMS = [
   }
  },
  {
-  "id": "L4-02",
-  "level": 4,
-  "topic": "Gamma function",
-  "prompt": "Evaluate the integral.",
-  "q": "\\int_0^{\\infty} x^3 e^{-x}\\,dx",
-  "answer": "6",
-  "steps": [
-   {
-    "title": "Recognise Gamma",
-    "body": "$\\Gamma(n) = \\int_0^\\infty x^{n-1}e^{-x}\\,dx$, so this is $\\Gamma(4)$."
-   },
-   {
-    "title": "Use the factorial",
-    "body": "$\\Gamma(n) = (n-1)!$ for whole $n$, so $\\Gamma(4) = 3! = 6$."
-   },
-   {
-    "title": "Why it works",
-    "body": "Each round of parts lowers the power by one: $\\int_0^\\infty x^n e^{-x}dx = n\\int_0^\\infty x^{n-1}e^{-x}dx$."
-   }
-  ],
-  "check": {
-   "kind": "val",
-   "value": 6.0
-  }
- },
- {
   "id": "L4-03",
   "level": 4,
   "topic": "Improper integrals",
   "prompt": "Evaluate the integral.",
   "q": "\\int_0^1 \\ln x\\,dx",
   "answer": "-1",
+  "tech": "improper",
   "steps": [
    {
     "title": "The problem is at 0",
@@ -1390,38 +2243,13 @@ export const PROBLEMS = [
   }
  },
  {
-  "id": "L4-04",
-  "level": 4,
-  "topic": "Gaussian integral",
-  "prompt": "Evaluate the integral.",
-  "q": "\\int_0^{\\infty} e^{-x^2}\\,dx",
-  "answer": "\\dfrac{\\sqrt{\\pi}}{2}",
-  "steps": [
-   {
-    "title": "Square it",
-    "body": "Let $I = \\int_{-\\infty}^{\\infty} e^{-x^2}dx$. Then $I^2 = \\displaystyle\\iint_{\\mathbb{R}^2} e^{-(x^2+y^2)}\\,dx\\,dy$."
-   },
-   {
-    "title": "Switch to polar",
-    "body": "$I^2 = \\displaystyle\\int_0^{2\\pi}\\!\\!\\int_0^\\infty e^{-r^2} r\\,dr\\,d\\theta = 2\\pi\\cdot\\frac{1}{2} = \\pi$"
-   },
-   {
-    "title": "Halve it",
-    "body": "$I = \\sqrt{\\pi}$, and by symmetry the integral from $0$ to $\\infty$ is $\\dfrac{\\sqrt{\\pi}}{2}$."
-   }
-  ],
-  "check": {
-   "kind": "val",
-   "value": 0.886226925452758
-  }
- },
- {
   "id": "L4-05",
   "level": 4,
   "topic": "Improper integrals",
   "prompt": "Evaluate the integral.",
   "q": "\\int_{-\\infty}^{\\infty} \\frac{1}{1 + x^2}\\,dx",
   "answer": "\\pi",
+  "tech": "improper",
   "steps": [
    {
     "title": "Antiderivative",
@@ -1442,33 +2270,188 @@ export const PROBLEMS = [
   }
  },
  {
-  "id": "L4-06",
+  "id": "L4-17",
   "level": 4,
-  "topic": "Contour integration",
+  "topic": "Improper integrals",
   "prompt": "Evaluate the integral.",
-  "q": "\\int_{-\\infty}^{\\infty} \\frac{\\cos x}{1 + x^2}\\,dx",
-  "answer": "\\dfrac{\\pi}{e}",
+  "q": "\\int_0^1 \\frac{1}{\\sqrt{x}}\\,dx",
+  "answer": "2",
+  "tech": "improper",
   "steps": [
    {
-    "title": "Go complex",
-    "body": "It is the real part of $\\displaystyle\\int_{-\\infty}^{\\infty}\\frac{e^{iz}}{1+z^2}\\,dz$. Close the contour with a large upper semicircle, where $e^{iz}$ decays."
+    "title": "The problem is at 0",
+    "body": "Write $\\displaystyle\\lim_{a\\to0^+}\\int_a^1 x^{-1/2}\\,dx$."
    },
    {
-    "title": "Find the pole inside",
-    "body": "$1 + z^2 = (z - i)(z + i)$, and only $z = i$ is in the upper half-plane."
+    "title": "Integrate",
+    "body": "$\\displaystyle\\lim_{a\\to0^+}\\left[2\\sqrt{x}\\right]_a^1 = \\lim_{a\\to0^+}\\left(2 - 2\\sqrt{a}\\right)$"
    },
    {
-    "title": "Residue",
-    "body": "$\\operatorname{Res}_{z=i} = \\dfrac{e^{i\\cdot i}}{2i} = \\dfrac{e^{-1}}{2i}$"
-   },
-   {
-    "title": "Residue theorem",
-    "body": "$2\\pi i \\cdot \\dfrac{e^{-1}}{2i} = \\dfrac{\\pi}{e}$. The arc contributes $0$ as its radius grows."
+    "title": "Take the limit",
+    "body": "$= 2$. The area is finite even though the curve shoots up at $0$."
    }
   ],
   "check": {
    "kind": "val",
-   "value": 1.1557273497909217
+   "value": 2.0
+  }
+ },
+ {
+  "id": "L4-18",
+  "level": 4,
+  "topic": "Improper integrals",
+  "prompt": "Evaluate the integral.",
+  "q": "\\int_0^{\\infty} e^{-2x}\\,dx",
+  "answer": "\\dfrac{1}{2}",
+  "tech": "improper",
+  "steps": [
+   {
+    "title": "Write as a limit",
+    "body": "$\\displaystyle\\lim_{b\\to\\infty}\\int_0^b e^{-2x}\\,dx = \\lim_{b\\to\\infty}\\left[-\\frac{e^{-2x}}{2}\\right]_0^b$"
+   },
+   {
+    "title": "Take the limit",
+    "body": "$\\displaystyle\\lim_{b\\to\\infty}\\left(\\frac{1}{2} - \\frac{e^{-2b}}{2}\\right) = \\frac{1}{2}$"
+   }
+  ],
+  "check": {
+   "kind": "val",
+   "value": 0.5
+  }
+ },
+ {
+  "id": "L4-19",
+  "level": 4,
+  "topic": "Improper integrals",
+  "prompt": "Evaluate the integral.",
+  "q": "\\int_2^{\\infty} \\frac{1}{x(\\ln x)^2}\\,dx",
+  "answer": "\\dfrac{1}{\\ln 2}",
+  "tech": "improper",
+  "steps": [
+   {
+    "title": "Substitute",
+    "body": "Let $u = \\ln x$, $du = \\dfrac{dx}{x}$. The limits become $\\ln 2$ and $\\infty$."
+   },
+   {
+    "title": "Integrate",
+    "body": "$\\displaystyle\\int_{\\ln 2}^{\\infty} u^{-2}\\,du = \\left[-\\frac{1}{u}\\right]_{\\ln 2}^{\\infty}$"
+   },
+   {
+    "title": "Evaluate",
+    "body": "$0 - \\left(-\\dfrac{1}{\\ln 2}\\right) = \\dfrac{1}{\\ln 2}$"
+   }
+  ],
+  "check": {
+   "kind": "val",
+   "value": 1.4426950408889634
+  }
+ },
+ {
+  "id": "L4-02",
+  "level": 4,
+  "topic": "Gamma function",
+  "prompt": "Evaluate the integral.",
+  "q": "\\int_0^{\\infty} x^3 e^{-x}\\,dx",
+  "answer": "6",
+  "tech": "gamma-beta",
+  "steps": [
+   {
+    "title": "Recognise Gamma",
+    "body": "$\\Gamma(n) = \\int_0^\\infty x^{n-1}e^{-x}\\,dx$, so this is $\\Gamma(4)$."
+   },
+   {
+    "title": "Use the factorial",
+    "body": "$\\Gamma(n) = (n-1)!$ for whole $n$, so $\\Gamma(4) = 3! = 6$."
+   },
+   {
+    "title": "Why it works",
+    "body": "Each round of parts lowers the power by one: $\\int_0^\\infty x^n e^{-x}dx = n\\int_0^\\infty x^{n-1}e^{-x}dx$."
+   }
+  ],
+  "check": {
+   "kind": "val",
+   "value": 6.0
+  }
+ },
+ {
+  "id": "L4-16",
+  "level": 4,
+  "topic": "Beta function",
+  "prompt": "Evaluate the integral.",
+  "q": "\\int_0^1 x^2(1 - x)^3\\,dx",
+  "answer": "\\dfrac{1}{60}",
+  "tech": "gamma-beta",
+  "steps": [
+   {
+    "title": "Recognise Beta",
+    "body": "$B(a, b) = \\displaystyle\\int_0^1 x^{a-1}(1-x)^{b-1}dx$, so this is $B(3, 4)$."
+   },
+   {
+    "title": "Use the Gamma formula",
+    "body": "$B(a, b) = \\dfrac{\\Gamma(a)\\Gamma(b)}{\\Gamma(a+b)} = \\dfrac{2!\\,3!}{6!}$"
+   },
+   {
+    "title": "Simplify",
+    "body": "$\\dfrac{2\\cdot 6}{720} = \\dfrac{1}{60}$"
+   }
+  ],
+  "check": {
+   "kind": "val",
+   "value": 0.016666666666666666
+  }
+ },
+ {
+  "id": "L4-20",
+  "level": 4,
+  "topic": "Gamma function",
+  "prompt": "Evaluate the integral.",
+  "q": "\\int_0^{\\infty} \\sqrt{x}\\,e^{-x}\\,dx",
+  "answer": "\\dfrac{\\sqrt{\\pi}}{2}",
+  "tech": "gamma-beta",
+  "steps": [
+   {
+    "title": "Recognise Gamma",
+    "body": "$\\sqrt{x} = x^{3/2 - 1}$, so this is $\\Gamma\\!\\left(\\tfrac{3}{2}\\right)$."
+   },
+   {
+    "title": "Use Γ(n+1) = nΓ(n)",
+    "body": "$\\Gamma\\!\\left(\\tfrac32\\right) = \\tfrac12\\,\\Gamma\\!\\left(\\tfrac12\\right)$"
+   },
+   {
+    "title": "Use Γ(1/2) = √π",
+    "body": "$\\dfrac{\\sqrt{\\pi}}{2}$"
+   }
+  ],
+  "check": {
+   "kind": "val",
+   "value": 0.886226925452758
+  }
+ },
+ {
+  "id": "L4-21",
+  "level": 4,
+  "topic": "Beta function",
+  "prompt": "Evaluate the integral.",
+  "q": "\\int_0^{\\pi/2} \\sin^2 x\\cos^2 x\\,dx",
+  "answer": "\\dfrac{\\pi}{16}",
+  "tech": "gamma-beta",
+  "steps": [
+   {
+    "title": "Trig form of Beta",
+    "body": "$\\displaystyle\\int_0^{\\pi/2}\\sin^{2a-1}x\\cos^{2b-1}x\\,dx = \\frac{1}{2}B(a, b)$. Here $a = b = \\tfrac32$."
+   },
+   {
+    "title": "Gamma formula",
+    "body": "$\\dfrac{1}{2}\\cdot\\dfrac{\\Gamma(\\frac32)^2}{\\Gamma(3)} = \\dfrac{1}{2}\\cdot\\dfrac{\\pi/4}{2}$"
+   },
+   {
+    "title": "Simplify",
+    "body": "$\\dfrac{\\pi}{16}$"
+   }
+  ],
+  "check": {
+   "kind": "val",
+   "value": 0.19634954084936207
   }
  },
  {
@@ -1478,6 +2461,7 @@ export const PROBLEMS = [
   "prompt": "Evaluate the integral.",
   "q": "\\int_0^1\\!\\!\\int_0^2 (x + y)\\,dy\\,dx",
   "answer": "3",
+  "tech": "multiple",
   "steps": [
    {
     "title": "Inner integral (in y)",
@@ -1500,6 +2484,7 @@ export const PROBLEMS = [
   "prompt": "Evaluate the integral.",
   "q": "\\int_0^1\\!\\!\\int_0^x xy\\,dy\\,dx",
   "answer": "\\dfrac{1}{8}",
+  "tech": "multiple",
   "steps": [
    {
     "title": "Read the region",
@@ -1526,6 +2511,7 @@ export const PROBLEMS = [
   "prompt": "Integrate over the unit disc.",
   "q": "\\iint_{x^2 + y^2 \\le 1} e^{-(x^2 + y^2)}\\,dA",
   "answer": "\\pi\\left(1 - \\dfrac{1}{e}\\right)",
+  "tech": "multiple",
   "steps": [
    {
     "title": "Switch to polar",
@@ -1546,12 +2532,90 @@ export const PROBLEMS = [
   }
  },
  {
+  "id": "L4-12",
+  "level": 4,
+  "topic": "Spherical coordinates",
+  "prompt": "Find the volume of the unit ball.",
+  "q": "\\iiint_{x^2+y^2+z^2 \\le 1} dV",
+  "answer": "\\dfrac{4\\pi}{3}",
+  "tech": "multiple",
+  "steps": [
+   {
+    "title": "Switch to spherical",
+    "body": "$dV = \\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$ with $0 \\le \\rho \\le 1$, $0 \\le \\phi \\le \\pi$, $0 \\le \\theta \\le 2\\pi$."
+   },
+   {
+    "title": "Separate",
+    "body": "$\\displaystyle\\int_0^{2\\pi}d\\theta\\int_0^{\\pi}\\sin\\phi\\,d\\phi\\int_0^1\\rho^2\\,d\\rho = 2\\pi\\cdot 2\\cdot\\frac{1}{3}$"
+   },
+   {
+    "title": "Answer",
+    "body": "$\\dfrac{4\\pi}{3}$, the volume of the unit ball."
+   }
+  ],
+  "check": {
+   "kind": "val",
+   "value": 4.188790204786391
+  }
+ },
+ {
+  "id": "L4-22",
+  "level": 4,
+  "topic": "Double integrals",
+  "prompt": "Evaluate the integral.",
+  "q": "\\int_0^1\\!\\!\\int_0^1 x y^2\\,dy\\,dx",
+  "answer": "\\dfrac{1}{6}",
+  "tech": "multiple",
+  "steps": [
+   {
+    "title": "Separate",
+    "body": "The region is a square and the integrand is a product, so it splits: $\\displaystyle\\int_0^1 x\\,dx\\cdot\\int_0^1 y^2\\,dy$."
+   },
+   {
+    "title": "Evaluate",
+    "body": "$\\dfrac{1}{2}\\cdot\\dfrac{1}{3} = \\dfrac{1}{6}$"
+   }
+  ],
+  "check": {
+   "kind": "val",
+   "value": 0.16666666666666666
+  }
+ },
+ {
+  "id": "L4-23",
+  "level": 4,
+  "topic": "Polar coordinates",
+  "prompt": "Find the area of the disc of radius 2.",
+  "q": "\\iint_{x^2 + y^2 \\le 4} dA",
+  "answer": "4\\pi",
+  "tech": "multiple",
+  "steps": [
+   {
+    "title": "Switch to polar",
+    "body": "$dA = r\\,dr\\,d\\theta$ over $0 \\le r \\le 2$, $0 \\le \\theta \\le 2\\pi$."
+   },
+   {
+    "title": "Integrate",
+    "body": "$\\displaystyle\\int_0^{2\\pi}\\!\\!\\int_0^2 r\\,dr\\,d\\theta = 2\\pi\\cdot 2 = 4\\pi$"
+   },
+   {
+    "title": "Check",
+    "body": "That is the area of a circle of radius $2$: $\\pi r^2 = 4\\pi$."
+   }
+  ],
+  "check": {
+   "kind": "val",
+   "value": 12.566370614359172
+  }
+ },
+ {
   "id": "L4-10",
   "level": 4,
   "topic": "Feynman's trick",
   "prompt": "Evaluate the integral.",
   "q": "\\int_0^{\\infty} \\frac{\\sin x}{x}\\,dx",
   "answer": "\\dfrac{\\pi}{2}",
+  "tech": "feynman",
   "steps": [
    {
     "title": "Add a parameter",
@@ -1582,6 +2646,7 @@ export const PROBLEMS = [
   "prompt": "Evaluate the integral.",
   "q": "\\int_0^1 \\frac{x - 1}{\\ln x}\\,dx",
   "answer": "\\ln 2",
+  "tech": "feynman",
   "steps": [
    {
     "title": "Add a parameter",
@@ -1606,29 +2671,173 @@ export const PROBLEMS = [
   }
  },
  {
-  "id": "L4-12",
+  "id": "L4-24",
   "level": 4,
-  "topic": "Spherical coordinates",
-  "prompt": "Find the volume of the unit ball.",
-  "q": "\\iiint_{x^2+y^2+z^2 \\le 1} dV",
-  "answer": "\\dfrac{4\\pi}{3}",
+  "topic": "Feynman's trick",
+  "prompt": "Evaluate the integral.",
+  "q": "\\int_0^{\\infty} \\frac{e^{-x} - e^{-2x}}{x}\\,dx",
+  "answer": "\\ln 2",
+  "tech": "feynman",
   "steps": [
    {
-    "title": "Switch to spherical",
-    "body": "$dV = \\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$ with $0 \\le \\rho \\le 1$, $0 \\le \\phi \\le \\pi$, $0 \\le \\theta \\le 2\\pi$."
+    "title": "Add a parameter",
+    "body": "Let $I(a) = \\displaystyle\\int_0^\\infty \\frac{e^{-x} - e^{-ax}}{x}\\,dx$. We want $I(2)$, and $I(1) = 0$."
    },
    {
-    "title": "Separate",
-    "body": "$\\displaystyle\\int_0^{2\\pi}d\\theta\\int_0^{\\pi}\\sin\\phi\\,d\\phi\\int_0^1\\rho^2\\,d\\rho = 2\\pi\\cdot 2\\cdot\\frac{1}{3}$"
+    "title": "Differentiate in a",
+    "body": "$I'(a) = \\displaystyle\\int_0^\\infty e^{-ax}\\,dx = \\frac{1}{a}$"
    },
    {
-    "title": "Answer",
-    "body": "$\\dfrac{4\\pi}{3}$, the volume of the unit ball."
+    "title": "Integrate back",
+    "body": "$I(a) = \\ln a$, using $I(1) = 0$. So $I(2) = \\ln 2$."
    }
   ],
   "check": {
    "kind": "val",
-   "value": 4.188790204786391
+   "value": 0.6931471805599453
+  }
+ },
+ {
+  "id": "L4-06",
+  "level": 4,
+  "topic": "Contour integration",
+  "prompt": "Evaluate the integral.",
+  "q": "\\int_{-\\infty}^{\\infty} \\frac{\\cos x}{1 + x^2}\\,dx",
+  "answer": "\\dfrac{\\pi}{e}",
+  "tech": "contour",
+  "steps": [
+   {
+    "title": "Go complex",
+    "body": "It is the real part of $\\displaystyle\\int_{-\\infty}^{\\infty}\\frac{e^{iz}}{1+z^2}\\,dz$. Close the contour with a large upper semicircle, where $e^{iz}$ decays."
+   },
+   {
+    "title": "Find the pole inside",
+    "body": "$1 + z^2 = (z - i)(z + i)$, and only $z = i$ is in the upper half-plane."
+   },
+   {
+    "title": "Residue",
+    "body": "$\\operatorname{Res}_{z=i} = \\dfrac{e^{i\\cdot i}}{2i} = \\dfrac{e^{-1}}{2i}$"
+   },
+   {
+    "title": "Residue theorem",
+    "body": "$2\\pi i \\cdot \\dfrac{e^{-1}}{2i} = \\dfrac{\\pi}{e}$. The arc contributes $0$ as its radius grows."
+   }
+  ],
+  "check": {
+   "kind": "val",
+   "value": 1.1557273497909217
+  }
+ },
+ {
+  "id": "L4-15",
+  "level": 4,
+  "topic": "Contour integration",
+  "prompt": "Evaluate the integral.",
+  "q": "\\int_0^{2\\pi} \\frac{d\\theta}{2 + \\cos\\theta}",
+  "answer": "\\dfrac{2\\pi}{\\sqrt{3}}",
+  "tech": "contour",
+  "steps": [
+   {
+    "title": "Go to the unit circle",
+    "body": "Let $z = e^{i\\theta}$: $\\cos\\theta = \\dfrac{z + z^{-1}}{2}$ and $d\\theta = \\dfrac{dz}{iz}$."
+   },
+   {
+    "title": "Rewrite",
+    "body": "$\\displaystyle\\oint_{|z|=1}\\frac{2\\,dz}{i\\left(z^2 + 4z + 1\\right)}$"
+   },
+   {
+    "title": "Poles",
+    "body": "$z = -2 \\pm \\sqrt{3}$; only $z_0 = -2 + \\sqrt{3}$ lies inside the circle. The residue of $\\dfrac{2}{i(z^2+4z+1)}$ there is $\\dfrac{2}{i \\cdot 2\\sqrt{3}} = \\dfrac{1}{i\\sqrt{3}}$."
+   },
+   {
+    "title": "Residue theorem",
+    "body": "$2\\pi i\\cdot\\dfrac{1}{i\\sqrt{3}} = \\dfrac{2\\pi}{\\sqrt{3}}$"
+   }
+  ],
+  "check": {
+   "kind": "val",
+   "value": 3.6275987284684357
+  }
+ },
+ {
+  "id": "L4-25",
+  "level": 4,
+  "topic": "Contour integration",
+  "prompt": "Evaluate the integral.",
+  "q": "\\int_{-\\infty}^{\\infty} \\frac{dx}{x^2 + 2x + 2}",
+  "answer": "\\pi",
+  "tech": "contour",
+  "steps": [
+   {
+    "title": "Poles",
+    "body": "$z^2 + 2z + 2 = 0$ at $z = -1 \\pm i$. Only $-1 + i$ is in the upper half-plane."
+   },
+   {
+    "title": "Residue",
+    "body": "$\\dfrac{1}{(-1+i) - (-1-i)} = \\dfrac{1}{2i}$"
+   },
+   {
+    "title": "Residue theorem",
+    "body": "$2\\pi i\\cdot\\dfrac{1}{2i} = \\pi$. (Check: completing the square gives $\\arctan(x+1)$, which also gives $\\pi$.)"
+   }
+  ],
+  "check": {
+   "kind": "val",
+   "value": 3.141592653589793
+  }
+ },
+ {
+  "id": "L4-26",
+  "level": 4,
+  "topic": "Contour integration",
+  "prompt": "Evaluate the integral.",
+  "q": "\\int_{-\\infty}^{\\infty} \\frac{dx}{1 + x^4}",
+  "answer": "\\dfrac{\\pi}{\\sqrt{2}}",
+  "tech": "contour",
+  "steps": [
+   {
+    "title": "Poles in the upper half-plane",
+    "body": "$z^4 = -1$ at $z_1 = e^{i\\pi/4}$ and $z_2 = e^{3i\\pi/4}$."
+   },
+   {
+    "title": "Residues",
+    "body": "$\\operatorname{Res} = \\dfrac{1}{4z^3} = -\\dfrac{z}{4}$ (since $z^4 = -1$). Sum: $-\\dfrac{z_1 + z_2}{4} = -\\dfrac{i\\sqrt{2}}{4}$."
+   },
+   {
+    "title": "Residue theorem",
+    "body": "$2\\pi i\\cdot\\left(-\\dfrac{i\\sqrt2}{4}\\right) = \\dfrac{\\pi\\sqrt{2}}{2} = \\dfrac{\\pi}{\\sqrt{2}}$"
+   }
+  ],
+  "check": {
+   "kind": "val",
+   "value": 2.221441469079183
+  }
+ },
+ {
+  "id": "L4-04",
+  "level": 4,
+  "topic": "Gaussian integral",
+  "prompt": "Evaluate the integral.",
+  "q": "\\int_0^{\\infty} e^{-x^2}\\,dx",
+  "answer": "\\dfrac{\\sqrt{\\pi}}{2}",
+  "tech": "tricks",
+  "steps": [
+   {
+    "title": "Square it",
+    "body": "Let $I = \\int_{-\\infty}^{\\infty} e^{-x^2}dx$. Then $I^2 = \\displaystyle\\iint_{\\mathbb{R}^2} e^{-(x^2+y^2)}\\,dx\\,dy$."
+   },
+   {
+    "title": "Switch to polar",
+    "body": "$I^2 = \\displaystyle\\int_0^{2\\pi}\\!\\!\\int_0^\\infty e^{-r^2} r\\,dr\\,d\\theta = 2\\pi\\cdot\\frac{1}{2} = \\pi$"
+   },
+   {
+    "title": "Halve it",
+    "body": "$I = \\sqrt{\\pi}$, and by symmetry the integral from $0$ to $\\infty$ is $\\dfrac{\\sqrt{\\pi}}{2}$."
+   }
+  ],
+  "check": {
+   "kind": "val",
+   "value": 0.886226925452758
   }
  },
  {
@@ -1638,6 +2847,7 @@ export const PROBLEMS = [
   "prompt": "Evaluate the integral.",
   "q": "\\int_0^{\\pi/2} \\ln(\\sin x)\\,dx",
   "answer": "-\\dfrac{\\pi}{2}\\ln 2",
+  "tech": "tricks",
   "steps": [
    {
     "title": "Use the mirror",
@@ -1668,6 +2878,7 @@ export const PROBLEMS = [
   "prompt": "Evaluate the integral.",
   "q": "\\int_0^{\\infty} \\frac{x}{e^x - 1}\\,dx",
   "answer": "\\dfrac{\\pi^2}{6}",
+  "tech": "tricks",
   "steps": [
    {
     "title": "Expand as a geometric series",
@@ -1688,59 +2899,347 @@ export const PROBLEMS = [
   }
  },
  {
-  "id": "L4-15",
+  "id": "L4-27",
   "level": 4,
-  "topic": "Contour integration",
+  "topic": "Symmetry tricks",
   "prompt": "Evaluate the integral.",
-  "q": "\\int_0^{2\\pi} \\frac{d\\theta}{2 + \\cos\\theta}",
-  "answer": "\\dfrac{2\\pi}{\\sqrt{3}}",
+  "q": "\\int_0^{\\pi} \\frac{x\\sin x}{1 + \\cos^2 x}\\,dx",
+  "answer": "\\dfrac{\\pi^2}{4}",
+  "tech": "tricks",
   "steps": [
    {
-    "title": "Go to the unit circle",
-    "body": "Let $z = e^{i\\theta}$: $\\cos\\theta = \\dfrac{z + z^{-1}}{2}$ and $d\\theta = \\dfrac{dz}{iz}$."
+    "title": "Reflect",
+    "body": "Replace $x$ by $\\pi - x$: $\\sin$ is unchanged and $\\cos^2$ is unchanged, so $I = \\displaystyle\\int_0^\\pi \\frac{(\\pi - x)\\sin x}{1 + \\cos^2 x}\\,dx$."
    },
    {
-    "title": "Rewrite",
-    "body": "$\\displaystyle\\oint_{|z|=1}\\frac{2\\,dz}{i\\left(z^2 + 4z + 1\\right)}$"
+    "title": "Add the two forms",
+    "body": "$2I = \\pi\\displaystyle\\int_0^\\pi \\frac{\\sin x}{1 + \\cos^2 x}\\,dx$"
    },
    {
-    "title": "Poles",
-    "body": "$z = -2 \\pm \\sqrt{3}$; only $z_0 = -2 + \\sqrt{3}$ lies inside the circle. The residue of $\\dfrac{2}{i(z^2+4z+1)}$ there is $\\dfrac{2}{i \\cdot 2\\sqrt{3}} = \\dfrac{1}{i\\sqrt{3}}$."
+    "title": "Substitute u = cos x",
+    "body": "$\\displaystyle\\int_{-1}^{1}\\frac{du}{1+u^2} = \\frac{\\pi}{2}$, so $2I = \\dfrac{\\pi^2}{2}$."
    },
    {
-    "title": "Residue theorem",
-    "body": "$2\\pi i\\cdot\\dfrac{1}{i\\sqrt{3}} = \\dfrac{2\\pi}{\\sqrt{3}}$"
+    "title": "Answer",
+    "body": "$I = \\dfrac{\\pi^2}{4}$"
    }
   ],
   "check": {
    "kind": "val",
-   "value": 3.6275987284684357
+   "value": 2.4674011002723395
   }
+ }
+];
+export const GUIDES = [
+ {
+  "slug": "power-rule",
+  "level": 1,
+  "title": "The power rule",
+  "intro": "Integration undoes differentiation: raise the power by one, then divide by the new power.",
+  "rule": "\\int x^n\\,dx = \\frac{x^{n+1}}{n+1} + C \\qquad (n \\neq -1)",
+  "when": [
+   "The integrand is a sum of powers of $x$, like $4x^3 - 2x + 5$.",
+   "Roots and fractions you can rewrite as powers: $\\sqrt{x} = x^{1/2}$, $\\dfrac{1}{x^3} = x^{-3}$.",
+   "Products or quotients you can expand or split into powers first."
+  ],
+  "example": [
+   "\\int \\left(3x^2 + \\frac{1}{\\sqrt{x}}\\right)dx &= \\int \\left(3x^2 + x^{-1/2}\\right)dx",
+   "&= 3\\cdot\\frac{x^3}{3} + \\frac{x^{1/2}}{1/2}",
+   "&= x^3 + 2\\sqrt{x} + C"
+  ],
+  "tip": "Always add $+\\,C$: every function has a whole family of antiderivatives that differ by a constant."
  },
  {
-  "id": "L4-16",
-  "level": 4,
-  "topic": "Beta function",
-  "prompt": "Evaluate the integral.",
-  "q": "\\int_0^1 x^2(1 - x)^3\\,dx",
-  "answer": "\\dfrac{1}{60}",
-  "steps": [
-   {
-    "title": "Recognise Beta",
-    "body": "$B(a, b) = \\displaystyle\\int_0^1 x^{a-1}(1-x)^{b-1}dx$, so this is $B(3, 4)$."
-   },
-   {
-    "title": "Use the Gamma formula",
-    "body": "$B(a, b) = \\dfrac{\\Gamma(a)\\Gamma(b)}{\\Gamma(a+b)} = \\dfrac{2!\\,3!}{6!}$"
-   },
-   {
-    "title": "Simplify",
-    "body": "$\\dfrac{2\\cdot 6}{720} = \\dfrac{1}{60}$"
-   }
+  "slug": "exp-log",
+  "level": 1,
+  "title": "Exponentials and 1/x",
+  "intro": "Two results that fill the gap in the power rule.",
+  "rule": "\\int e^x\\,dx = e^x + C \\qquad \\int \\frac{1}{x}\\,dx = \\ln|x| + C",
+  "when": [
+   "You see $e^x$ on its own or added to other terms.",
+   "You see $\\dfrac{1}{x}$, which is $x^{-1}$: the one power the power rule can't handle."
   ],
-  "check": {
-   "kind": "val",
-   "value": 0.016666666666666666
-  }
+  "example": [
+   "\\int \\left(2e^x + \\frac{5}{x}\\right)dx &= 2e^x + 5\\ln|x| + C"
+  ],
+  "tip": "The absolute value in $\\ln|x|$ matters: $\\dfrac{1}{x}$ exists for negative $x$ too, and so must its antiderivative."
+ },
+ {
+  "slug": "trig-basics",
+  "level": 1,
+  "title": "Sine and cosine",
+  "intro": "Read the derivatives backwards, watching the signs.",
+  "rule": "\\int \\cos x\\,dx = \\sin x + C \\qquad \\int \\sin x\\,dx = -\\cos x + C",
+  "when": [
+   "The integrand is a sum of $\\sin x$ and $\\cos x$ terms with constants in front."
+  ],
+  "example": [
+   "\\int \\left(3\\cos x - 2\\sin x\\right)dx &= 3\\sin x - 2(-\\cos x)",
+   "&= 3\\sin x + 2\\cos x + C"
+  ],
+  "tip": "Check the sign by differentiating your answer: $\\frac{d}{dx}(-\\cos x) = \\sin x$."
+ },
+ {
+  "slug": "definite",
+  "level": 1,
+  "title": "Definite integrals and area",
+  "intro": "A definite integral is a number: the signed area under the curve between two limits.",
+  "rule": "\\int_a^b f(x)\\,dx = F(b) - F(a) \\quad\\text{where } F' = f",
+  "when": [
+   "The integral has limits, like $\\int_0^2$.",
+   "You're asked for the area under a curve.",
+   "An odd function over $[-a, a]$: its integral is $0$."
+  ],
+  "example": [
+   "\\int_0^2 x^2\\,dx &= \\left[\\frac{x^3}{3}\\right]_0^2",
+   "&= \\frac{8}{3} - 0 = \\frac{8}{3}"
+  ],
+  "tip": "Area below the $x$-axis counts as negative. For total area, split at the zeros and add the sizes."
+ },
+ {
+  "slug": "u-sub",
+  "level": 2,
+  "title": "u-substitution",
+  "intro": "The chain rule in reverse: rename an inner function u and its derivative appears as du.",
+  "rule": "\\int f\\big(g(x)\\big)\\,g'(x)\\,dx = \\int f(u)\\,du \\quad\\text{with } u = g(x)",
+  "when": [
+   "You see a function and (a multiple of) its derivative multiplied together, like $2x(x^2+1)^5$.",
+   "A linear inside, like $\\cos(3x)$ or $e^{5x}$: let $u = 3x$ and divide by $3$."
+  ],
+  "example": [
+   "\\int 2x\\left(x^2+1\\right)^5 dx &\\quad u = x^2 + 1,\\; du = 2x\\,dx",
+   "&= \\int u^5\\,du = \\frac{u^6}{6}",
+   "&= \\frac{\\left(x^2+1\\right)^6}{6} + C"
+  ],
+  "tip": "Choose $u$ as the inside of the most complicated piece. Every $x$ must disappear before you integrate."
+ },
+ {
+  "slug": "log-rule",
+  "level": 2,
+  "title": "Derivative over function",
+  "intro": "When the top is the derivative of the bottom, the answer is a logarithm.",
+  "rule": "\\int \\frac{f'(x)}{f(x)}\\,dx = \\ln|f(x)| + C",
+  "when": [
+   "A fraction whose numerator is (a multiple of) the derivative of its denominator.",
+   "$\\tan x = \\dfrac{\\sin x}{\\cos x}$ and $\\cot x = \\dfrac{\\cos x}{\\sin x}$ are both this shape."
+  ],
+  "example": [
+   "\\int \\frac{x}{x^2+4}\\,dx &= \\frac{1}{2}\\int \\frac{2x}{x^2+4}\\,dx",
+   "&= \\frac{1}{2}\\ln\\left(x^2+4\\right) + C"
+  ],
+  "tip": "If the top is off by a constant factor, multiply and divide by that constant first."
+ },
+ {
+  "slug": "trig-identities",
+  "level": 2,
+  "title": "Trig identities",
+  "intro": "Rewrite with an identity until the integrand is something you know.",
+  "rule": "\\sin^2 x = \\frac{1 - \\cos 2x}{2} \\qquad \\cos^2 x = \\frac{1 + \\cos 2x}{2}",
+  "when": [
+   "Squares of sine or cosine.",
+   "Known derivatives read backwards: $\\int \\sec^2 x\\,dx = \\tan x$, $\\int \\sec x\\tan x\\,dx = \\sec x$."
+  ],
+  "example": [
+   "\\int \\sin^2 x\\,dx &= \\int \\frac{1 - \\cos 2x}{2}\\,dx",
+   "&= \\frac{x}{2} - \\frac{\\sin 2x}{4} + C"
+  ],
+  "tip": "Different-looking answers can both be right: $\\tfrac12\\sin^2 x$ and $-\\tfrac14\\cos 2x$ differ by a constant."
+ },
+ {
+  "slug": "inverse-trig",
+  "level": 2,
+  "title": "Inverse trig forms",
+  "intro": "Two shapes integrate to inverse trig functions.",
+  "rule": "\\int \\frac{dx}{a^2 + x^2} = \\frac{1}{a}\\arctan\\frac{x}{a} + C \\qquad \\int \\frac{dx}{\\sqrt{a^2 - x^2}} = \\arcsin\\frac{x}{a} + C",
+  "when": [
+   "A constant plus $x^2$ in the denominator, with nothing in the numerator.",
+   "A square root of a constant minus $x^2$ in the denominator."
+  ],
+  "example": [
+   "\\int \\frac{dx}{4 + x^2} &= \\frac{1}{2}\\arctan\\frac{x}{2} + C"
+  ],
+  "tip": "If there's an $x$ on top, try $u$-substitution instead: $\\int \\dfrac{x}{4+x^2}\\,dx$ is a logarithm."
+ },
+ {
+  "slug": "area",
+  "level": 2,
+  "title": "Area between curves",
+  "intro": "Integrate the top curve minus the bottom curve between the points where they meet.",
+  "rule": "\\text{Area} = \\int_a^b \\big(\\text{top}(x) - \\text{bottom}(x)\\big)\\,dx",
+  "when": [
+   "You're given two curves and asked for the area they enclose.",
+   "A definite integral after substitution: change the limits to $u$-values too."
+  ],
+  "example": [
+   "y = x,\\; y = x^2 &\\text{ meet at } x = 0, 1",
+   "\\int_0^1 \\left(x - x^2\\right)dx &= \\frac{1}{2} - \\frac{1}{3} = \\frac{1}{6}"
+  ],
+  "tip": "Test a point between the limits to see which curve is on top."
+ },
+ {
+  "slug": "parts",
+  "level": 3,
+  "title": "Integration by parts",
+  "intro": "The product rule in reverse: trade one integral for an easier one.",
+  "rule": "\\int u\\,dv = uv - \\int v\\,du",
+  "when": [
+   "A product of two different kinds of function, like $x e^x$ or $x\\cos x$.",
+   "A lone $\\ln x$ or $\\arctan x$: use $dv = dx$.",
+   "If the new integral comes back to the original, solve for it."
+  ],
+  "example": [
+   "\\int x e^x\\,dx &\\quad u = x,\\; dv = e^x\\,dx",
+   "&= x e^x - \\int e^x\\,dx",
+   "&= e^x(x - 1) + C"
+  ],
+  "tip": "Pick $u$ in the order LIATE: Logs, Inverse trig, Algebraic, Trig, Exponentials."
+ },
+ {
+  "slug": "trig-powers",
+  "level": 3,
+  "title": "Powers of trig functions",
+  "intro": "Peel off one factor to use as du, and turn the rest into the other function.",
+  "rule": "\\sin^2 x + \\cos^2 x = 1 \\qquad \\tan^2 x = \\sec^2 x - 1",
+  "when": [
+   "An odd power of $\\sin$ or $\\cos$: save one factor, convert the rest, substitute.",
+   "Only even powers: use the double-angle identities to lower the power."
+  ],
+  "example": [
+   "\\int \\sin^3 x\\,dx &= \\int \\left(1 - \\cos^2 x\\right)\\sin x\\,dx",
+   "&\\quad u = \\cos x,\\; du = -\\sin x\\,dx",
+   "&= -\\cos x + \\frac{\\cos^3 x}{3} + C"
+  ],
+  "tip": "Odd power: substitute. Even powers only: use double angles."
+ },
+ {
+  "slug": "partial-fractions",
+  "level": 3,
+  "title": "Partial fractions",
+  "intro": "Split a fraction of polynomials into simple pieces that each integrate to a log or an arctan.",
+  "rule": "\\frac{px + q}{(x - a)(x - b)} = \\frac{A}{x - a} + \\frac{B}{x - b}",
+  "when": [
+   "A rational function whose bottom factors, and whose top has lower degree.",
+   "A repeated factor $(x-a)^2$ needs both $\\dfrac{A}{x-a}$ and $\\dfrac{B}{(x-a)^2}$."
+  ],
+  "example": [
+   "\\frac{1}{x^2 - 1} &= \\frac{1/2}{x - 1} - \\frac{1/2}{x + 1}",
+   "\\int \\frac{dx}{x^2 - 1} &= \\frac{1}{2}\\ln\\left|\\frac{x - 1}{x + 1}\\right| + C"
+  ],
+  "tip": "Find $A$ and $B$ fast by plugging in the roots: each one wipes out all but one term."
+ },
+ {
+  "slug": "trig-sub",
+  "level": 3,
+  "title": "Trig substitution",
+  "intro": "Replace x with a trig function so a square root collapses.",
+  "rule": "\\sqrt{a^2 - x^2}:\\; x = a\\sin\\theta \\qquad \\sqrt{a^2 + x^2}:\\; x = a\\tan\\theta",
+  "when": [
+   "A square root of $a^2 - x^2$ or $a^2 + x^2$ that $u$-substitution can't clear.",
+   "A quadratic you can complete the square on, like $x^2 + 4x + 5 = (x+2)^2 + 1$."
+  ],
+  "example": [
+   "\\int \\sqrt{1 - x^2}\\,dx &\\quad x = \\sin\\theta,\\; dx = \\cos\\theta\\,d\\theta",
+   "&= \\int \\cos^2\\theta\\,d\\theta = \\frac{\\theta}{2} + \\frac{\\sin\\theta\\cos\\theta}{2}",
+   "&= \\frac{1}{2}\\left(\\arcsin x + x\\sqrt{1 - x^2}\\right) + C"
+  ],
+  "tip": "Draw the right triangle for your substitution to switch back from $\\theta$ to $x$."
+ },
+ {
+  "slug": "improper",
+  "level": 4,
+  "title": "Improper integrals",
+  "intro": "When a limit is infinite, or the function blows up, take a limit of ordinary integrals.",
+  "rule": "\\int_a^{\\infty} f(x)\\,dx = \\lim_{b \\to \\infty} \\int_a^b f(x)\\,dx",
+  "when": [
+   "A limit of $\\pm\\infty$.",
+   "The integrand is undefined at an endpoint, like $\\dfrac{1}{\\sqrt{x}}$ at $0$."
+  ],
+  "example": [
+   "\\int_1^{\\infty} \\frac{dx}{x^2} &= \\lim_{b\\to\\infty}\\left[-\\frac{1}{x}\\right]_1^b",
+   "&= \\lim_{b\\to\\infty}\\left(1 - \\frac{1}{b}\\right) = 1"
+  ],
+  "tip": "$\\int_1^\\infty x^{-p}\\,dx$ is finite exactly when $p > 1$. Use it to sense-check."
+ },
+ {
+  "slug": "gamma-beta",
+  "level": 4,
+  "title": "Gamma and Beta functions",
+  "intro": "Two named integrals that turn whole families of problems into factorials.",
+  "rule": "\\Gamma(n) = \\int_0^\\infty x^{n-1}e^{-x}\\,dx \\qquad B(a,b) = \\int_0^1 x^{a-1}(1-x)^{b-1}dx = \\frac{\\Gamma(a)\\Gamma(b)}{\\Gamma(a+b)}",
+  "when": [
+   "A power of $x$ times $e^{-x}$ from $0$ to $\\infty$.",
+   "A power of $x$ times a power of $1-x$ from $0$ to $1$, or powers of $\\sin$ and $\\cos$ from $0$ to $\\tfrac{\\pi}{2}$."
+  ],
+  "example": [
+   "\\int_0^\\infty x^3 e^{-x}\\,dx &= \\Gamma(4) = 3! = 6"
+  ],
+  "tip": "Remember $\\Gamma(n) = (n-1)!$, $\\Gamma(n+1) = n\\,\\Gamma(n)$ and $\\Gamma(\\tfrac12) = \\sqrt{\\pi}$."
+ },
+ {
+  "slug": "multiple",
+  "level": 4,
+  "title": "Double and triple integrals",
+  "intro": "Integrate one variable at a time, from the inside out; switch coordinates when the region is round.",
+  "rule": "dA = r\\,dr\\,d\\theta \\qquad dV = \\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta",
+  "when": [
+   "Integrating over a region in the plane or in space.",
+   "Circles, discs or $x^2 + y^2$ in the integrand: use polar coordinates. Balls: spherical."
+  ],
+  "example": [
+   "\\int_0^1\\!\\!\\int_0^2 (x + y)\\,dy\\,dx &= \\int_0^1 \\left[xy + \\frac{y^2}{2}\\right]_0^2 dx",
+   "&= \\int_0^1 (2x + 2)\\,dx = 3"
+  ],
+  "tip": "Don't forget the extra $r$ in polar coordinates: it is what makes $e^{-r^2}$ integrable."
+ },
+ {
+  "slug": "feynman",
+  "level": 4,
+  "title": "Differentiating under the integral",
+  "intro": "Add a parameter, differentiate with respect to it, solve the easier integral, then integrate back.",
+  "rule": "\\frac{d}{da}\\int f(x, a)\\,dx = \\int \\frac{\\partial f}{\\partial a}(x, a)\\,dx",
+  "when": [
+   "An integral with no elementary antiderivative, often with $\\dfrac{1}{x}$ or $\\dfrac{1}{\\ln x}$ in it.",
+   "Placing a parameter where differentiating would cancel the awkward factor."
+  ],
+  "example": [
+   "I(a) &= \\int_0^1 \\frac{x^a - 1}{\\ln x}\\,dx, \\quad I(0) = 0",
+   "I'(a) &= \\int_0^1 x^a\\,dx = \\frac{1}{a+1}",
+   "I(a) &= \\ln(a+1), \\quad I(1) = \\ln 2"
+  ],
+  "tip": "Pin down the constant using a value of the parameter where the integral is easy, often $0$ or $\\infty$."
+ },
+ {
+  "slug": "contour",
+  "level": 4,
+  "title": "Contour integration",
+  "intro": "Integrate around a closed loop in the complex plane; only the poles inside count.",
+  "rule": "\\oint_\\gamma f(z)\\,dz = 2\\pi i \\sum \\operatorname{Res}(f, z_k)",
+  "when": [
+   "A rational function over the whole real line: close the path with a big upper semicircle.",
+   "An integral over $[0, 2\\pi]$ of $\\cos\\theta$ and $\\sin\\theta$: let $z = e^{i\\theta}$."
+  ],
+  "example": [
+   "\\int_{-\\infty}^{\\infty} \\frac{dx}{1+x^2} &\\quad \\text{pole } z = i \\text{ inside}",
+   "\\operatorname{Res}_{z=i} \\frac{1}{(z-i)(z+i)} &= \\frac{1}{2i}",
+   "2\\pi i\\cdot\\frac{1}{2i} &= \\pi"
+  ],
+  "tip": "For a simple pole, the residue of $\\dfrac{p(z)}{q(z)}$ at $z_0$ is $\\dfrac{p(z_0)}{q'(z_0)}$."
+ },
+ {
+  "slug": "tricks",
+  "level": 4,
+  "title": "Symmetry and series tricks",
+  "intro": "Some definite integrals give in to a clever rewrite rather than an antiderivative.",
+  "rule": "\\int_a^b f(x)\\,dx = \\int_a^b f(a + b - x)\\,dx",
+  "when": [
+   "Reflecting $x \\to a + b - x$ gives a second form you can add to the first.",
+   "Expanding as a geometric series, like $\\dfrac{1}{e^x - 1} = \\sum e^{-nx}$, and integrating term by term.",
+   "Squaring an integral to make a double integral, as with $e^{-x^2}$."
+  ],
+  "example": [
+   "I &= \\int_0^{\\pi/2} \\frac{\\sin x}{\\sin x + \\cos x}\\,dx = \\int_0^{\\pi/2} \\frac{\\cos x}{\\cos x + \\sin x}\\,dx",
+   "2I &= \\int_0^{\\pi/2} 1\\,dx = \\frac{\\pi}{2}, \\quad I = \\frac{\\pi}{4}"
+  ],
+  "tip": "If a substitution turns the integral into itself plus something simple, solve for it like an equation."
  }
 ];

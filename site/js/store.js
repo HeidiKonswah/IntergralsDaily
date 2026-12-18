@@ -63,8 +63,46 @@ export function unmarkSolved(id) {
   save(data);
 }
 
+// ---------- level and daily sets
+
+export function getLevel() {
+  const lvl = load().level;
+  return [1, 2, 3, 4].includes(lvl) ? lvl : 1;
+}
+
+export function setLevel(level) {
+  const data = load();
+  data.level = level;
+  save(data);
+}
+
+export function isUpDismissed(level) {
+  return (load().dismissedUp || []).includes(level);
+}
+
+export function dismissUp(level) {
+  const data = load();
+  data.dismissedUp = [...new Set([...(data.dismissedUp || []), level])];
+  save(data);
+}
+
+/** Today's frozen set for a level, created once by `make` so it doesn't reshuffle as you solve. */
+export function dailySet(key, level, make) {
+  const data = load();
+  data.sets ||= {};
+  // Keep only the last couple of weeks of sets.
+  for (const day of Object.keys(data.sets)) if (day < shiftKey(key, -14)) delete data.sets[day];
+  const day = (data.sets[key] ||= {});
+  if (!day[level]) {
+    day[level] = make();
+    save(data);
+  }
+  return day[level];
+}
+
 export function reset() {
-  save({ solved: {}, challenges: {} });
+  const { level } = load();
+  save({ solved: {}, challenges: {}, level });
 }
 
 /** Sorted unique dates on which at least one problem was solved. */
