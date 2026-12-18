@@ -391,21 +391,23 @@ function viewProgress() {
   const solvedTotal = PROBLEMS.filter((p) => store.isSolved(p.id)).length;
   const activeDays = store.activeDays().length;
 
-  // Calendar: the last 5 full weeks plus this one, Monday first.
+  // Activity grid, GitHub style: one column per week (Monday at the top), the last 6 weeks.
+  // Each square's shade shows how many problems were solved that day.
   const todayKey = store.todayKey();
   const [ty, tm, td] = todayKey.split("-").map(Number);
-  const today = new Date(ty, tm - 1, td);
-  const mondayOffset = (today.getDay() + 6) % 7;
+  const mondayOffset = (new Date(ty, tm - 1, td).getDay() + 6) % 7;
   const start = new Date(ty, tm - 1, td - mondayOffset - 35);
-  const active = new Set(store.activeDays());
+  const counts = store.solvedCountsByDay();
+  const shade = (n) => (n <= 0 ? 0 : n === 1 ? 1 : n === 2 ? 2 : n === 3 ? 3 : 4);
   const cells = [];
   for (let i = 0; i < 42; i++) {
     const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
     const key = store.keyOf(d);
     const future = key > todayKey;
+    const n = counts[key] || 0;
     cells.push(h("span", {
-      class: "d" + (active.has(key) ? " on" : "") + (key === todayKey ? " today" : "") + (future ? " future" : ""),
-      title: future ? null : `${prettyDate(key)}${active.has(key) ? ": solved" : ""}`,
+      class: future ? "d future" : `d s${shade(n)}`,
+      title: future ? null : `${n === 0 ? "No problems" : n === 1 ? "1 problem" : `${n} problems`} solved on ${prettyDate(key)}`,
     }));
   }
 
@@ -437,9 +439,12 @@ function viewProgress() {
       }),
     ),
     h("h2", { class: "section-label" }, "Last six weeks"),
-    h("div", { class: "cal", role: "img", "aria-label": `${activeDays} days practised in total` },
-      ["M", "T", "W", "T", "F", "S", "S"].map((d) => h("span", { class: "h", "aria-hidden": "true" }, d)),
-      cells,
+    h("div", { class: "activity", role: "img", "aria-label": `${activeDays} days practised in total` },
+      h("div", { class: "act-days", "aria-hidden": "true" }, ["Mon", "", "Wed", "", "Fri", "", ""].map((d) => h("span", {}, d))),
+      h("div", { class: "act-grid" }, cells),
+    ),
+    h("div", { class: "act-legend", "aria-hidden": "true" },
+      "Less", [0, 1, 2, 3, 4].map((i) => h("span", { class: `d s${i}` })), "More",
     ),
     syncSection(),
     h("div", { class: "danger-zone" },
