@@ -1,6 +1,6 @@
 # Integrals Daily
 
-One integral a day, from high school to advanced. You see the problem first, and reveal the solution one step at a time only when you ask. Progress and your daily streak are saved in the browser. It installs as an app on phones (PWA) and works offline.
+A daily challenge of four integrals, one per level from high school to advanced. You type your answer and the site checks it, accepting any equivalent form. The solution can be revealed one step at a time when you ask. Progress and your daily streak are saved in the browser. It installs as an app on phones (PWA) and works offline.
 
 To use more than one device, the Progress page has a sync link. Opening it on another device merges your solved problems and streak there. No account or server is involved: the progress travels inside the link.
 
@@ -8,6 +8,7 @@ To use more than one device, the Progress page has a sync link. Opening it on an
 
 - `site/` is the static site that GitHub Pages serves. No build step.
 - `tools/problems.py` is the problem set: 66 problems in four levels.
+- `site/js/mathparse.js` parses typed answers and checks them numerically; `node tools/test_checker.mjs` tests it against typed answers for every problem.
 - `tools/build.py` checks every answer numerically (with SymPy and mpmath), then writes `site/js/problems.js`.
 
 ## Adding or editing problems
@@ -18,7 +19,7 @@ To use more than one device, the Progress page has a sync link. Opening it on an
 
 The deploy workflow runs `python3 tools/build.py --check` and refuses to deploy if an answer is wrong or `problems.js` is stale.
 
-The daily problem starts with the first high-school problem on 18 December 2026 and climbs one problem per day through the levels, then repeats. When you add problems, bump `VERSION` in `site/sw.js` so installed apps pick up the change.
+Each day's challenge takes the next problem from each level (day 1 is the first of each level, from 18 December 2026), cycling through each level's list. When you add problems, bump `VERSION` in `site/sw.js` so installed apps pick up the change.
 
 ## Run locally
 

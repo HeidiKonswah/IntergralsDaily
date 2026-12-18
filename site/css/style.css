@@ -85,21 +85,70 @@ main { flex: 1; width: 100%; max-width: 680px; margin: 0 auto; padding: 72px 24p
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .step, .answer { animation: none; } }
 
-.actions { display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 36px; }
-.row { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+.actions { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-top: 24px; }
+.row { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
+.row.links { gap: 4px 20px; }
 .btn {
-  border-radius: 999px; padding: 10px 30px; font-size: 19px; min-height: 48px;
-  border: 1px solid var(--brand); background: transparent; color: var(--brand);
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; padding: 10px 26px; border-radius: 0; border: 1px solid var(--ink);
+  background: transparent; color: var(--ink); font-size: 18px; letter-spacing: 0.02em; text-decoration: none;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
-.btn:hover { background: #F2F4FC; }
-.btn.solid { background: var(--brand); color: #FFFFFF; }
-.btn.solid:hover { background: var(--brand-dark); }
-.link-btn { background: none; border: 0; color: var(--ink-2); text-decoration: underline; text-underline-offset: 4px; padding: 10px 8px; min-height: 44px; font-size: 18px; }
-.link-btn:hover { color: var(--ink); }
+.btn:hover { border-color: var(--brand); color: var(--brand); }
+.btn.solid { background: var(--brand); border-color: var(--brand); color: #FFFFFF; }
+.btn.solid:hover { background: var(--brand-dark); border-color: var(--brand-dark); color: #FFFFFF; }
+.link-btn {
+  background: none; border: 0; padding: 10px 4px; min-height: 44px; font-size: 17px; font-style: italic;
+  color: var(--ink-2); text-decoration: underline; text-decoration-color: #B9BDCB; text-decoration-thickness: 1px;
+  text-underline-offset: 5px; display: inline-flex; align-items: center;
+}
+.link-btn:hover { color: var(--brand); text-decoration-color: var(--brand); }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
 .note { font-style: italic; color: var(--muted); font-size: 17px; text-align: center; margin: 0; }
 .solved-badge { color: var(--brand); font-style: italic; font-size: 19px; display: inline-flex; align-items: center; gap: 8px; }
 .pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 56px; border-top: 1px solid var(--rule); padding-top: 20px; font-size: 18px; }
 .pager a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+
+/* Daily challenge tracker */
+.challenge-head { margin-bottom: 40px; }
+.tracker { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tk { position: relative; display: flex; justify-content: center; }
+.tk:not(:last-child)::after { content: ""; position: absolute; top: 22px; left: calc(50% + 15px); right: calc(-50% + 15px); height: 1px; background: var(--rule); }
+.tk.joined::after { background: var(--brand); }
+.tk button { background: none; border: 0; padding: 7px 4px; min-height: 44px; min-width: 44px; display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--muted); }
+.tk-dot { width: 30px; height: 30px; border-radius: 50%; border: 1px solid #9AA0B4; display: flex; align-items: center; justify-content: center; font-size: 17px; line-height: 1; color: var(--muted); background: var(--paper); }
+.tk-label { font-style: italic; font-size: 15px; text-align: center; line-height: 1.25; }
+.tk.current .tk-dot { border: 1.5px solid var(--brand); color: var(--brand); }
+.tk.current .tk-label { color: var(--brand); }
+.tk.solved .tk-dot { background: var(--brand); border-color: var(--brand); color: #FFFFFF; }
+.tk button:hover .tk-dot { border-color: var(--brand); }
+.tracker-note { text-align: right; font-style: italic; color: var(--muted); font-size: 16px; margin: 10px 0 0; }
+.complete { text-align: center; margin-top: 28px; }
+.complete p { margin: 0; font-style: italic; font-size: 22px; }
+
+/* Answer box */
+.answer-form { display: flex; flex-direction: column; gap: 10px; }
+.answer-label { display: block; }
+.answer-input {
+  width: 100%; font: 20px var(--serif); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--ink);
+  border-radius: 0; padding: 10px 0; min-height: 48px; outline: none;
+}
+.answer-input::placeholder { color: var(--muted); font-style: italic; }
+.answer-input:focus { border-bottom: 2px solid var(--brand); padding-bottom: 9px; }
+.answer-input:focus-visible { outline: 2px solid var(--brand); outline-offset: 4px; }
+.answer-preview { min-height: 40px; display: flex; align-items: baseline; gap: 12px; overflow-x: auto; overflow-y: hidden; }
+.preview-cap { font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.preview-math { font-size: 22px; white-space: nowrap; }
+.preview-math .katex { font-size: 1em; }
+.preview-wait { color: var(--muted); }
+.feedback { margin: 0; font-style: italic; font-size: 18px; border-left: 2px solid transparent; padding-left: 12px; min-height: 0; }
+.feedback:empty { display: none; }
+.feedback.correct, .feedback.paper { border-color: var(--brand); color: var(--brand); }
+.feedback.correct .katex { font-style: normal; }
+.feedback.wrong { border-color: var(--ink); color: var(--ink-2); }
+.feedback.unreadable { border-color: var(--muted); color: var(--muted); }
+.fb-note { color: var(--ink-2); }
+.steps:not(:empty) { margin-top: 44px; border-top: 1px solid var(--rule); padding-top: 32px; }
 
 /* Library */
 .page-title { font-weight: 400; font-size: clamp(36px, 6vw, 48px); text-align: center; margin: 0 0 8px; line-height: 1.15; }
@@ -166,4 +215,11 @@ main { flex: 1; width: 100%; max-width: 680px; margin: 0 auto; padding: 72px 24p
   .big-streak .n { font-size: 80px; }
   .plist a { grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; }
   .plist .topic-name { display: none; }
+  .tk-label { font-size: 13px; }
+  .answer-input { font-size: 18px; }
+  .actions, .actions .row:not(.links) { align-items: stretch; }
+  .actions .row:not(.links) { flex-direction: column; }
+  .row.links { justify-content: center; }
+  .pager a { flex: 1; }
+  .pager a:last-child { justify-content: flex-end; }
 }
