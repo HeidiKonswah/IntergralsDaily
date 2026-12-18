@@ -438,7 +438,7 @@ function viewProgress() {
         );
       }),
     ),
-    h("h2", { class: "section-label" }, "Last twelve weeks"),
+    h("h2", { class: "section-label" }, "Recent activity"),
     h("div", { class: "activity", role: "img", "aria-label": `${activeDays} days practised in total` },
       cells,
     ),
