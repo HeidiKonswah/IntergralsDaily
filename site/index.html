@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Integrals Daily</title>
+<meta name="description" content="One integral a day, from high school to advanced. Solve it first, then reveal the solution one step at a time.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Integrals">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preload" href="fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/style.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/auto-render.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true">∫</span> Integrals Daily</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="#/" data-nav="today">Today</a>
+    <a href="#/library" data-nav="library">Library</a>
+    <a href="#/progress" data-nav="progress">Progress</a>
+  </nav>
+  <a class="streak-chip" href="#/progress" id="streak-chip" aria-label="Your streak"></a>
+</header>
+<main id="main" tabindex="-1"></main>
+<footer class="site-footer">
+  <p>Your progress is saved on this device only.</p>
+</footer>
+<noscript><p class="noscript">Integrals Daily needs JavaScript to show problems.</p></noscript>
+</body>
+</html>
