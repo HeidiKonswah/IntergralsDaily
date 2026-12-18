@@ -1,6 +1,6 @@
 # Integrals Daily
 
-A daily challenge of four integrals from your current level (high school to advanced), with a quick guide for every technique. You type your answer and the site checks it, accepting any equivalent form. The solution can be revealed one step at a time when you ask. Progress and your daily streak are saved in the browser. It installs as an app on phones (PWA) and works offline.
+A daily challenge of four integrals from your current level, with a quick guide for every technique. You type your answer and the site checks it, accepting any equivalent form. The solution can be revealed one step at a time when you ask. Progress and your daily streak are saved in the browser. It installs as an app on phones (PWA) and works offline.
 
 To use more than one device, the Progress page has a sync link. Opening it on another device merges your solved problems and streak there. No account or server is involved: the progress travels inside the link.
 
@@ -20,7 +20,7 @@ To use more than one device, the Progress page has a sync link. Opening it on an
 
 The deploy workflow runs `python3 tools/build.py --check` and refuses to deploy if an answer is wrong or `problems.js` is stale.
 
-Each day's challenge takes the next four unsolved problems in your chosen level, in library order, and stays fixed for the day. Once you've solved 75% of a level the site offers to move you up. When you add problems, bump `VERSION` in `site/sw.js` so installed apps pick up the change.
+Each day's challenge takes the next four unsolved problems from your current level (the lowest level with unsolved problems), in library order, and stays fixed for the day. When you add problems, bump `VERSION` in `site/sw.js` so installed apps pick up the change.
 
 ## Run locally
 
