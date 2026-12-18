@@ -1,5 +1,6 @@
 import { LEVELS, PROBLEMS } from "./problems.js";
 import * as store from "./store.js";
+import { parse as parseMath, toTex, checkAnswer } from "./mathparse.js";
 
 // The daily sequence starts on this date with the first high-school problem
 // and climbs level by level, then repeats.
@@ -58,11 +59,6 @@ function dayIndex(key) {
   return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(ly, lm - 1, ld)) / 86400000);
 }
 
-function dailyProblem(key = store.todayKey()) {
-  const n = Math.max(0, dayIndex(key));
-  return { problem: PROBLEMS[n % PROBLEMS.length], number: n + 1 };
-}
-
 function prettyDate(key) {
   const [, m, d] = key.split("-").map(Number);
   return `${d} ${MONTHS[m - 1]}`;
@@ -88,24 +84,92 @@ function renderHeader(route) {
   chip.setAttribute("aria-label", `Your streak: ${current} ${current === 1 ? "day" : "days"}. See progress.`);
 }
 
-// ---------- problem view (used by Today and by the library)
-function problemView(p, { eyebrow, pager }) {
+// ---------- problem view (used by the daily challenge and by the library)
+const drafts = new Map(); // problem id -> text typed in the answer box
+const feedback = new Map(); // problem id -> { status, missingC }
+
+function answerPreview(text) {
+  const box = h("div", { class: "answer-preview", "aria-hidden": "true" });
+  if (!text.trim()) return box;
+  try {
+    const t = toTex(parseMath(text));
+    box.append(h("span", { class: "preview-cap" }, "Reads as"), tex(t, false, "preview-math"));
+  } catch {
+    box.append(h("span", { class: "preview-cap" }, "Reads as"), h("span", { class: "preview-wait" }, "…"));
+  }
+  return box;
+}
+
+function feedbackView(p) {
+  const fb = feedback.get(p.id);
+  const el = h("p", { class: "feedback" + (fb ? ` ${fb.status}` : ""), role: "status", id: `fb-${p.id}` });
+  if (!fb) return el;
+  if (fb.status === "correct") {
+    el.append("Correct.\u00a0", tex(p.answer.replace(/\\[dt]frac/g, "\\frac")));
+    if (fb.missingC) el.append(h("span", { class: "fb-note" }, " Remember the + C: every antiderivative has one."));
+  } else if (fb.status === "wrong") {
+    el.append("Not quite. Try again, or reveal a step.");
+  } else if (fb.status === "unreadable") {
+    el.append("I couldn’t read that. Try a form like x^2/2 + C or sqrt(pi)/2.");
+  } else if (fb.status === "paper") {
+    el.append("Marked as solved.");
+  }
+  return el;
+}
+
+function problemView(p, { header, eyebrow, next }) {
   const total = p.steps.length;
   const shown = Math.min(revealed.get(p.id) || 0, total);
-  const solved = store.isSolved(p.id);
+  const solved = header ? header.isSolved(p.id) : store.isSolved(p.id);
 
   const reveal = () => {
     revealed.set(p.id, shown + 1);
-    rerender({ focusStep: shown });
+    rerender({ focusId: `step-${shown}` });
   };
   const hide = () => {
     revealed.set(p.id, 0);
     rerender();
   };
-  const toggleSolved = () => {
-    if (solved) store.unmarkSolved(p.id);
-    else store.markSolved(p.id, shown);
+  const unsolve = () => {
+    store.unmarkSolved(p.id);
+    feedback.delete(p.id);
     rerender();
+  };
+  const onPaper = () => {
+    store.markSolved(p.id, shown, { checked: false });
+    feedback.set(p.id, { status: "paper" });
+    rerender({ focusId: "next-btn" });
+  };
+
+  const input = h("input", {
+    class: "answer-input", id: `ans-${p.id}`, type: "text", inputmode: "text",
+    autocapitalize: "off", autocomplete: "off", autocorrect: "off", spellcheck: "false",
+    placeholder: p.check.kind === "ind" ? "e.g. x^3/3 + C" : "e.g. pi/4",
+    value: drafts.get(p.id) || "",
+    "aria-describedby": `fb-${p.id}`,
+  });
+  let preview = answerPreview(drafts.get(p.id) || "");
+  input.addEventListener("input", () => {
+    drafts.set(p.id, input.value);
+    const fresh = answerPreview(input.value);
+    preview.replaceWith(fresh);
+    preview = fresh;
+  });
+  const submit = (e) => {
+    e.preventDefault();
+    drafts.set(p.id, input.value);
+    const r = checkAnswer(input.value, p.check);
+    if (r.status === "empty") {
+      input.focus();
+      return;
+    }
+    feedback.set(p.id, r);
+    if (r.status === "correct") {
+      store.markSolved(p.id, shown, { checked: true });
+      rerender({ focusId: "next-btn", scrollId: `fb-${p.id}` });
+    } else {
+      rerender({ focusId: `ans-${p.id}`, scrollId: `fb-${p.id}` });
+    }
   };
 
   const steps = h("ol", { class: "steps", "aria-live": "polite" },
@@ -119,74 +183,148 @@ function problemView(p, { eyebrow, pager }) {
       ),
     ),
   );
-
   const done = shown >= total;
-  const nextLabel = shown === 0 ? "Show the first step" : "Show the next step";
-  const status = shown === 0
-    ? `The solution has ${total} steps. Nothing is shown until you ask.`
-    : `${shown} of ${total} steps shown`;
 
   return h("article", {},
+    header && header.view,
     h("div", { class: "kicker" },
-      h("span", { class: "eyebrow" }, eyebrow),
-      h("span", { class: "topic" }, `${LEVELS[p.level]} · ${p.topic}`),
+      eyebrow && h("span", { class: "eyebrow" }, eyebrow),
+      h("span", { class: "topic" }, header ? p.topic : `${LEVELS[p.level]} · ${p.topic}`),
     ),
     h("h1", { class: "integral", "aria-label": `Integral: ${p.q}` }, tex(p.q, true)),
     h("p", { class: "prompt" }, p.prompt),
     h("hr", { class: "rule" }),
+    h("form", { class: "answer-form", onsubmit: submit, novalidate: true },
+      h("label", { class: "eyebrow answer-label", for: `ans-${p.id}` }, "Your answer"),
+      input,
+      preview,
+      feedbackView(p),
+      h("div", { class: "actions" },
+        h("div", { class: "row" },
+          solved && next
+            ? h("a", { class: "btn solid", href: next.href, id: "next-btn", onclick: next.onclick }, next.label)
+            : h("button", { class: "btn solid", type: "submit" }, "Check answer"),
+          !done && h("button", { class: "btn", type: "button", onclick: reveal }, shown === 0 ? "Reveal a step" : "Reveal the next step"),
+        ),
+        h("div", { class: "row links" },
+          solved
+            ? h("span", { class: "solved-badge" }, "✓ Solved")
+            : h("button", { class: "link-btn", type: "button", onclick: onPaper }, "I solved it on paper"),
+          shown > 0 && h("button", { class: "link-btn", type: "button", onclick: hide }, "Hide the steps"),
+          solved && h("button", { class: "link-btn", type: "button", onclick: unsolve }, "Mark as unsolved"),
+        ),
+      ),
+    ),
     steps,
     done && h("div", { class: "answer" },
       h("div", { class: "answer-label" }, "Answer"),
       tex(p.answer, true, "answer-math"),
     ),
-    h("div", { class: "actions" },
-      h("div", { class: "row" },
-        !done && h("button", { class: "btn", onclick: reveal }, nextLabel),
-        solved
-          ? h("span", { class: "solved-badge" }, "✓ Solved")
-          : h("button", { class: done ? "btn solid" : "btn solid", onclick: toggleSolved }, "I solved it"),
-      ),
-      h("p", { class: "note" }, status),
-      h("div", { class: "row" },
-        shown > 0 && h("button", { class: "link-btn", onclick: hide }, "Hide the steps"),
-        solved && h("button", { class: "link-btn", onclick: toggleSolved }, "Mark as unsolved"),
-      ),
-    ),
-    pager,
   );
 }
 
-// ---------- routes
-function viewToday() {
-  const key = store.todayKey();
-  const { problem, number } = dailyProblem(key);
-  return problemView(problem, {
-    eyebrow: `Problem ${number} · ${prettyDate(key)}`,
-    pager: h("nav", { class: "pager", "aria-label": "More problems" },
-      h("span"),
-      h("a", { href: "#/library" }, "Browse all problems →"),
-    ),
-  });
+// ---------- daily challenge
+const LEVEL_IDS = [1, 2, 3, 4];
+let challengePick = null; // index chosen with the tracker, for today's key
+let challengeKey = null;
+
+function dailyChallenge(key = store.todayKey()) {
+  const n = Math.max(0, dayIndex(key));
+  return {
+    number: n + 1,
+    problems: LEVEL_IDS.map((lvl) => {
+      const list = levelProblems(lvl);
+      return list[n % list.length];
+    }),
+  };
 }
 
+function viewToday() {
+  const key = store.todayKey();
+  const { number, problems } = dailyChallenge(key);
+  const solvedToday = new Set(store.solvedIdsOn(key));
+  const isDone = (p) => solvedToday.has(p.id);
+  if (challengeKey !== key) {
+    challengeKey = key;
+    challengePick = null;
+  }
+  const firstOpen = problems.findIndex((p) => !isDone(p));
+  const idx = challengePick ?? (firstOpen === -1 ? 0 : firstOpen);
+  challengePick = idx; // stay on this problem after it is solved, until "Next problem"
+  const p = problems[idx];
+  const count = problems.filter(isDone).length;
+  const allDone = count === problems.length;
+
+  const go = (i) => (e) => {
+    if (e) e.preventDefault();
+    challengePick = i;
+    rerender({ focusId: "main", top: true });
+  };
+
+  const tracker = h("ol", { class: "tracker", "aria-label": "Today’s problems" },
+    problems.map((q, i) => {
+      const state = isDone(q) ? "solved" : "open";
+      return h("li", { class: `tk ${state}${i === idx ? " current" : ""}${i < problems.length - 1 && isDone(q) ? " joined" : ""}` },
+        h("button", {
+          type: "button", onclick: go(i), "aria-current": i === idx ? "step" : null,
+          "aria-label": `Problem ${LEVEL_ROMAN[q.level]}, ${LEVELS[q.level]}${isDone(q) ? ", solved" : ""}`,
+        },
+          h("span", { class: "tk-dot", "aria-hidden": "true" }, LEVEL_ROMAN[q.level]),
+          h("span", { class: "tk-label", "aria-hidden": "true" }, LEVELS[q.level]),
+        ),
+      );
+    }),
+  );
+
+  const nextOpen = problems.findIndex((q, i) => i !== idx && !isDone(q) && i > idx);
+  const anyOpen = problems.findIndex((q, i) => i !== idx && !isDone(q));
+  const target = nextOpen !== -1 ? nextOpen : anyOpen;
+  const next = target !== -1
+    ? { label: "Next problem →", href: "#/", onclick: go(target) }
+    : { label: "See your progress", href: "#/progress" };
+
+  const header = {
+    isSolved: (id) => solvedToday.has(id),
+    view: h("header", { class: "challenge-head" },
+      h("div", { class: "kicker" }, h("span", { class: "eyebrow" }, `Challenge ${number} · ${prettyDate(key)}`)),
+      tracker,
+      h("p", { class: "tracker-note", "aria-live": "polite" }, allDone ? "All four solved" : `${count} of ${problems.length} solved`),
+      allDone && h("div", { class: "complete" },
+        h("p", {}, "That’s today’s four. See you tomorrow."),
+        h("a", { class: "link-btn", href: "#/progress" }, "See your progress"),
+      ),
+    ),
+  };
+
+  const view = problemView(p, { header, next });
+  view.append(h("nav", { class: "pager", "aria-label": "Today’s problems" },
+    idx > 0 ? h("a", { href: "#/", onclick: go(idx - 1) }, "← Previous problem") : h("span"),
+    idx < problems.length - 1 ? h("a", { href: "#/", onclick: go(idx + 1) }, "Next problem →") : h("a", { href: "#/library" }, "Browse the library →"),
+  ));
+  return view;
+}
+
+// ---------- routes
 function viewProblem(id) {
   const p = byId.get(id);
   if (!p) return viewNotFound();
   const list = levelProblems(p.level);
   const i = list.indexOf(p);
   const prev = list[i - 1];
-  const next = list[i + 1];
-  return problemView(p, {
+  const nxt = list[i + 1];
+  const view = problemView(p, {
     eyebrow: `Level ${LEVEL_ROMAN[p.level]} · ${i + 1} of ${list.length}`,
-    pager: h("nav", { class: "pager", "aria-label": "Problems in this level" },
-      prev ? h("a", { href: `#/p/${prev.id}` }, "← Previous") : h("a", { href: "#/library" }, "← Library"),
-      next ? h("a", { href: `#/p/${next.id}` }, "Next →") : h("a", { href: "#/library" }, "Library →"),
-    ),
+    next: nxt ? { label: "Next problem →", href: `#/p/${nxt.id}` } : { label: "Back to the library", href: "#/library" },
   });
+  view.append(h("nav", { class: "pager", "aria-label": "Problems in this level" },
+    prev ? h("a", { href: `#/p/${prev.id}` }, "← Previous") : h("a", { href: "#/library" }, "← Library"),
+    nxt ? h("a", { href: `#/p/${nxt.id}` }, "Next →") : h("a", { href: "#/library" }, "Library →"),
+  ));
+  return view;
 }
 
 function viewLibrary() {
-  const today = dailyProblem().problem.id;
+  const today = new Set(dailyChallenge().problems.map((p) => p.id));
   return h("div", {},
     h("h1", { class: "page-title" }, "Library"),
     h("p", { class: "page-sub" }, `${PROBLEMS.length} problems in four levels, from high school to advanced.`),
@@ -204,7 +342,7 @@ function viewLibrary() {
               h("span", { class: "num" }, String(i + 1).padStart(2, "0")),
               h("span", { class: "math" }, tex(p.q)),
               h("span", { class: "meta" },
-                p.id === today && h("span", { class: "today-tag" }, "Today"),
+                today.has(p.id) && h("span", { class: "today-tag" }, "Today"),
                 h("span", { class: "topic-name" }, p.topic),
                 store.isSolved(p.id) && h("span", { class: "check", "aria-hidden": "true" }, "✓"),
               ),
@@ -347,7 +485,7 @@ function parse() {
   return { name: "notfound" };
 }
 
-function rerender({ focusStep } = {}) {
+function rerender({ focusId, scrollId, top } = {}) {
   const r = parse();
   const view =
     r.name === "today" ? viewToday() :
@@ -358,13 +496,16 @@ function rerender({ focusStep } = {}) {
   main.replaceChildren(view);
   renderHeader(r.name === "problem" ? "library" : r.name === "sync" ? "progress" : r.name);
   document.title = r.name === "today" ? "Integrals Daily" : `${r.name === "problem" ? "Problem" : r.name[0].toUpperCase() + r.name.slice(1)} · Integrals Daily`;
-  if (focusStep != null) {
-    const el = document.getElementById(`step-${focusStep}`);
+  const smooth = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  if (top) window.scrollTo(0, 0);
+  if (focusId) {
+    const el = document.getElementById(focusId);
     if (el) {
       el.focus({ preventScroll: true });
-      el.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      if (!top) el.scrollIntoView({ block: "nearest", behavior: smooth });
     }
   }
+  if (scrollId) document.getElementById(scrollId)?.scrollIntoView({ block: "nearest", behavior: smooth });
 }
 
 window.addEventListener("hashchange", () => {

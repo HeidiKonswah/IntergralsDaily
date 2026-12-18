@@ -26,6 +26,11 @@ jobs:
       - run: pip install sympy mpmath
       - name: Check every answer and that site/js/problems.js is current
         run: python3 tools/build.py --check
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Test the in-browser answer checker
+        run: node tools/test_checker.mjs
 
   deploy:
     if: github.event_name != 'pull_request'

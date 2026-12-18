@@ -4,9 +4,12 @@ const KEY = "integrals-daily:v1";
 function load() {
   try {
     const data = JSON.parse(localStorage.getItem(KEY));
-    if (data && typeof data === "object" && data.solved) return data;
+    if (data && typeof data === "object" && data.solved) {
+      data.challenges ||= {};
+      return data;
+    }
   } catch {}
-  return { solved: {} };
+  return { solved: {}, challenges: {} };
 }
 
 function save(data) {
@@ -35,25 +38,40 @@ export function isSolved(id) {
   return Boolean(load().solved[id]);
 }
 
-export function markSolved(id, stepsSeen) {
+export function markSolved(id, stepsSeen, { checked = false } = {}) {
   const data = load();
-  data.solved[id] = { date: todayKey(), steps: stepsSeen };
+  const today = todayKey();
+  // Keep the first solve date so streak history stays stable.
+  if (!data.solved[id]) data.solved[id] = { date: today, steps: stepsSeen, checked };
+  const day = (data.challenges[today] ||= []);
+  if (!day.includes(id)) day.push(id);
   save(data);
+}
+
+/** Problems solved on a given day (used by the daily challenge tracker). */
+export function solvedIdsOn(key) {
+  return load().challenges[key] || [];
 }
 
 export function unmarkSolved(id) {
   const data = load();
   delete data.solved[id];
+  for (const [day, ids] of Object.entries(data.challenges)) {
+    data.challenges[day] = ids.filter((x) => x !== id);
+    if (!data.challenges[day].length) delete data.challenges[day];
+  }
   save(data);
 }
 
 export function reset() {
-  save({ solved: {} });
+  save({ solved: {}, challenges: {} });
 }
 
 /** Sorted unique dates on which at least one problem was solved. */
 export function activeDays() {
-  const days = new Set(Object.values(load().solved).map((s) => s.date));
+  const data = load();
+  const days = new Set(Object.values(data.solved).map((s) => s.date));
+  for (const day of Object.keys(data.challenges)) days.add(day);
   return [...days].sort();
 }
 
@@ -116,7 +134,7 @@ function fromBase64Url(code) {
 export function exportCode() {
   const compact = {};
   for (const [id, s] of Object.entries(load().solved)) compact[id] = [s.date, s.steps ?? 0];
-  return toBase64Url(JSON.stringify({ v: 1, s: compact }));
+  return toBase64Url(JSON.stringify({ v: 1, s: compact, c: load().challenges }));
 }
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -142,6 +160,13 @@ export function importCode(code) {
     } else if (date < mine.date) {
       // Keep the earliest solve so both devices agree on the streak history.
       data.solved[id] = { date, steps: Number(steps) || 0 };
+    }
+  }
+  if (incoming.c && typeof incoming.c === "object") {
+    for (const [day, ids] of Object.entries(incoming.c)) {
+      if (!DATE_RE.test(day) || !Array.isArray(ids)) continue;
+      const mineDay = (data.challenges[day] ||= []);
+      for (const id of ids) if (/^L\d-\d{2}$/.test(id) && !mineDay.includes(id)) mineDay.push(id);
     }
   }
   save(data);

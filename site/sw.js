@@ -1,5 +1,5 @@
 // Offline support: precache the app shell, then serve from cache and refresh in the background.
-const VERSION = "v2";
+const VERSION = "v3";
 const CACHE = `integrals-daily-${VERSION}`;
 const SHELL = [
   "./",
@@ -8,6 +8,7 @@ const SHELL = [
   "js/app.js",
   "js/store.js",
   "js/problems.js",
+  "js/mathparse.js",
   "vendor/katex/katex.min.css",
   "vendor/katex/katex.min.js",
   "vendor/katex/auto-render.min.js",

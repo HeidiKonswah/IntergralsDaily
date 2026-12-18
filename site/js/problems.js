@@ -17,7 +17,13 @@ export const PROBLEMS = [
     "title": "Apply it",
     "body": "$3 \\cdot \\dfrac{x^3}{3} = x^3$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "x^3",
+   "lo": -3,
+   "hi": 3
+  }
  },
  {
   "id": "L1-02",
@@ -39,7 +45,13 @@ export const PROBLEMS = [
     "title": "Combine",
     "body": "$x^4 - x^2 + 5x + C$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "x^4 - x^2 + 5*x",
+   "lo": -3,
+   "hi": 3
+  }
  },
  {
   "id": "L1-03",
@@ -57,7 +69,13 @@ export const PROBLEMS = [
     "title": "Power rule",
     "body": "$\\dfrac{x^{3/2}}{3/2} = \\dfrac{2}{3}x^{3/2}$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "2*x^(3/2)/3",
+   "lo": 0.1,
+   "hi": 5
+  }
  },
  {
   "id": "L1-04",
@@ -75,7 +93,13 @@ export const PROBLEMS = [
     "title": "Power rule",
     "body": "$\\dfrac{x^{-2}}{-2} = -\\dfrac{1}{2x^2}$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "-1/(2*x^2)",
+   "lo": 0.2,
+   "hi": 5
+  }
  },
  {
   "id": "L1-05",
@@ -93,7 +117,11 @@ export const PROBLEMS = [
     "title": "Evaluate at the limits",
     "body": "$\\dfrac{2^3}{3} - \\dfrac{0^3}{3} = \\dfrac{8}{3}$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "val",
+   "value": 2.6666666666666665
+  }
  },
  {
   "id": "L1-06",
@@ -111,7 +139,13 @@ export const PROBLEMS = [
     "title": "Integrate term by term",
     "body": "$\\dfrac{x^3}{3} + x^2 + x + C$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "x^3/3 + x^2 + x",
+   "lo": -3,
+   "hi": 3
+  }
  },
  {
   "id": "L1-07",
@@ -129,7 +163,13 @@ export const PROBLEMS = [
     "title": "Integrate term by term",
     "body": "$2e^x + 3x + C$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "3*x + 2*exp(x)",
+   "lo": -3,
+   "hi": 3
+  }
  },
  {
   "id": "L1-08",
@@ -147,7 +187,13 @@ export const PROBLEMS = [
     "title": "Use the log rule",
     "body": "$\\int \\dfrac{1}{x}\\,dx = \\ln|x|$, so the answer is $5\\ln|x| + C$."
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "5*log(x)",
+   "lo": 0.2,
+   "hi": 5
+  }
  },
  {
   "id": "L1-09",
@@ -165,7 +211,11 @@ export const PROBLEMS = [
     "title": "Evaluate",
     "body": "$\\sin\\dfrac{\\pi}{2} - \\sin 0 = 1 - 0 = 1$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "val",
+   "value": 1.0
+  }
  },
  {
   "id": "L1-10",
@@ -183,7 +233,13 @@ export const PROBLEMS = [
     "title": "Combine",
     "body": "$-\\cos x + \\sin x + C$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "sin(x) - cos(x)",
+   "lo": -3,
+   "hi": 3
+  }
  },
  {
   "id": "L1-11",
@@ -201,7 +257,11 @@ export const PROBLEMS = [
     "title": "Evaluate at the limits",
     "body": "$(16 - 4) - (1 - 1) = 12$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "val",
+   "value": 12.0
+  }
  },
  {
   "id": "L1-12",
@@ -219,7 +279,13 @@ export const PROBLEMS = [
     "title": "Integrate each piece",
     "body": "$\\dfrac{x^2}{2} + \\ln|x| + C$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "x^2/2 + log(x)",
+   "lo": 0.2,
+   "hi": 5
+  }
  },
  {
   "id": "L1-13",
@@ -237,7 +303,13 @@ export const PROBLEMS = [
     "title": "Integrate",
     "body": "$\\dfrac{x^3}{3} - \\dfrac{3x^2}{2} + C$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "x^3/3 - 3*x^2/2",
+   "lo": -3,
+   "hi": 3
+  }
  },
  {
   "id": "L1-14",
@@ -255,7 +327,11 @@ export const PROBLEMS = [
     "title": "What is left",
     "body": "$\\int_{-1}^{1} 1\\,dx = 2$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "val",
+   "value": 2.0
+  }
  },
  {
   "id": "L1-15",
@@ -273,7 +349,11 @@ export const PROBLEMS = [
     "title": "Evaluate",
     "body": "$\\left(8 - \\dfrac{8}{3}\\right) - \\left(-8 + \\dfrac{8}{3}\\right) = 16 - \\dfrac{16}{3} = \\dfrac{32}{3}$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "val",
+   "value": 10.666666666666666
+  }
  },
  {
   "id": "L1-16",
@@ -291,7 +371,13 @@ export const PROBLEMS = [
     "title": "Power rule",
     "body": "$\\dfrac{x^{1/2}}{1/2} = 2\\sqrt{x}$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "2*sqrt(x)",
+   "lo": 0.2,
+   "hi": 5
+  }
  },
  {
   "id": "L2-01",
@@ -313,7 +399,13 @@ export const PROBLEMS = [
     "title": "Back to x",
     "body": "$\\dfrac{(x^2+1)^6}{6} + C$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "(x^2 + 1)^6/6",
+   "lo": -2,
+   "hi": 2
+  }
  },
  {
   "id": "L2-02",
@@ -335,7 +427,13 @@ export const PROBLEMS = [
     "title": "Back to x",
     "body": "$\\dfrac{1}{3}\\sin(3x) + C$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "sin(3*x)/3",
+   "lo": -3,
+   "hi": 3
+  }
  },
  {
   "id": "L2-03",
@@ -353,7 +451,13 @@ export const PROBLEMS = [
     "title": "Integrate",
     "body": "$\\dfrac{1}{5}\\int e^u\\,du = \\dfrac{1}{5}e^{5x} + C$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "exp(5*x)/5",
+   "lo": -1,
+   "hi": 1
+  }
  },
  {
   "id": "L2-04",
@@ -375,7 +479,13 @@ export const PROBLEMS = [
     "title": "Back to x",
     "body": "$\\dfrac{1}{2}\\ln|2x + 1| + C$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "log(2*x + 1)/2",
+   "lo": 0.1,
+   "hi": 5
+  }
  },
  {
   "id": "L2-05",
@@ -397,7 +507,13 @@ export const PROBLEMS = [
     "title": "Back to x",
     "body": "$\\dfrac{1}{2}e^{x^2} + C$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "exp(x^2)/2",
+   "lo": -1.5,
+   "hi": 1.5
+  }
  },
  {
   "id": "L2-06",
@@ -419,7 +535,13 @@ export const PROBLEMS = [
     "title": "Back to x",
     "body": "$\\dfrac{\\sin^2 x}{2} + C$ (equivalently $-\\tfrac14\\cos 2x + C$)"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "sin(x)^2/2",
+   "lo": -3,
+   "hi": 3
+  }
  },
  {
   "id": "L2-07",
@@ -441,7 +563,13 @@ export const PROBLEMS = [
     "title": "Back to x",
     "body": "$-\\ln|\\cos x| + C = \\ln|\\sec x| + C$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "-log(cos(x))",
+   "lo": -1.2,
+   "hi": 1.2
+  }
  },
  {
   "id": "L2-08",
@@ -463,7 +591,13 @@ export const PROBLEMS = [
     "title": "Back to x",
     "body": "$\\dfrac{1}{2}\\ln\\left(x^2 + 4\\right) + C$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "log(x^2 + 4)/2",
+   "lo": -3,
+   "hi": 3
+  }
  },
  {
   "id": "L2-09",
@@ -481,7 +615,13 @@ export const PROBLEMS = [
     "title": "Adjust for the 2x",
     "body": "$\\dfrac{1}{2}\\tan(2x) + C$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "tan(2*x)/2",
+   "lo": -0.7,
+   "hi": 0.7
+  }
  },
  {
   "id": "L2-10",
@@ -503,7 +643,11 @@ export const PROBLEMS = [
     "title": "Evaluate",
     "body": "$\\dfrac{1}{2}\\cdot\\dfrac{2}{3}u^{3/2}\\Big|_0^1 = \\dfrac{1}{3}$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "val",
+   "value": 0.3333333333333333
+  }
  },
  {
   "id": "L2-11",
@@ -525,7 +669,13 @@ export const PROBLEMS = [
     "title": "Back to x",
     "body": "$\\dfrac{(\\ln x)^2}{2} + C$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "log(x)^2/2",
+   "lo": 0.2,
+   "hi": 5
+  }
  },
  {
   "id": "L2-12",
@@ -543,7 +693,13 @@ export const PROBLEMS = [
     "title": "Integrate",
     "body": "$\\dfrac{x}{2} - \\dfrac{\\sin 2x}{4} + C$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "x/2 - sin(2*x)/4",
+   "lo": -3,
+   "hi": 3
+  }
  },
  {
   "id": "L2-13",
@@ -561,7 +717,13 @@ export const PROBLEMS = [
     "title": "So",
     "body": "$\\arctan x + C$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "atan(x)",
+   "lo": -3,
+   "hi": 3
+  }
  },
  {
   "id": "L2-14",
@@ -579,7 +741,11 @@ export const PROBLEMS = [
     "title": "Evaluate",
     "body": "$\\arcsin\\dfrac{1}{2} - \\arcsin 0 = \\dfrac{\\pi}{6}$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "val",
+   "value": 0.5235987755982989
+  }
  },
  {
   "id": "L2-15",
@@ -597,7 +763,11 @@ export const PROBLEMS = [
     "title": "Integrate top minus bottom",
     "body": "$\\dfrac{x^2}{2} - \\dfrac{x^3}{3}\\Big|_0^1 = \\dfrac{1}{2} - \\dfrac{1}{3} = \\dfrac{1}{6}$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "val",
+   "value": 0.16666666666666666
+  }
  },
  {
   "id": "L2-16",
@@ -619,7 +789,13 @@ export const PROBLEMS = [
     "title": "Back to x",
     "body": "$\\ln\\left(1 + e^x\\right) + C$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "log(exp(x) + 1)",
+   "lo": -3,
+   "hi": 3
+  }
  },
  {
   "id": "L3-01",
@@ -641,7 +817,13 @@ export const PROBLEMS = [
     "title": "Finish",
     "body": "$x e^x - e^x + C = e^x(x - 1) + C$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "(x - 1)*exp(x)",
+   "lo": -2,
+   "hi": 2
+  }
  },
  {
   "id": "L3-02",
@@ -663,7 +845,13 @@ export const PROBLEMS = [
     "title": "Finish",
     "body": "$x\\sin x + \\cos x + C$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "x*sin(x) + cos(x)",
+   "lo": -3,
+   "hi": 3
+  }
  },
  {
   "id": "L3-03",
@@ -685,7 +873,13 @@ export const PROBLEMS = [
     "title": "Apply the formula",
     "body": "$x\\ln x - \\int x\\cdot\\dfrac{1}{x}\\,dx = x\\ln x - x + C$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "x*log(x) - x",
+   "lo": 0.2,
+   "hi": 5
+  }
  },
  {
   "id": "L3-04",
@@ -707,7 +901,13 @@ export const PROBLEMS = [
     "title": "Combine",
     "body": "$x^2 e^x - 2x e^x + 2e^x + C = e^x\\left(x^2 - 2x + 2\\right) + C$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "(x^2 - 2*x + 2)*exp(x)",
+   "lo": -2,
+   "hi": 2
+  }
  },
  {
   "id": "L3-05",
@@ -733,7 +933,13 @@ export const PROBLEMS = [
     "title": "Answer",
     "body": "$I = \\dfrac{e^x(\\sin x - \\cos x)}{2} + C$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "(sin(x) - cos(x))*exp(x)/2",
+   "lo": -2,
+   "hi": 2
+  }
  },
  {
   "id": "L3-06",
@@ -755,7 +961,13 @@ export const PROBLEMS = [
     "title": "Finish with a substitution",
     "body": "$\\int \\dfrac{x}{1+x^2}\\,dx = \\dfrac{1}{2}\\ln(1+x^2)$, so the answer is $x\\arctan x - \\dfrac{1}{2}\\ln(1+x^2) + C$."
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "x*atan(x) - log(x^2 + 1)/2",
+   "lo": -3,
+   "hi": 3
+  }
  },
  {
   "id": "L3-07",
@@ -777,7 +989,13 @@ export const PROBLEMS = [
     "title": "Back to x",
     "body": "$-\\cos x + \\dfrac{\\cos^3 x}{3} + C$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "cos(x)^3/3 - cos(x)",
+   "lo": -3,
+   "hi": 3
+  }
  },
  {
   "id": "L3-08",
@@ -799,7 +1017,13 @@ export const PROBLEMS = [
     "title": "Integrate",
     "body": "$\\dfrac{x}{8} - \\dfrac{\\sin 4x}{32} + C$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "x/8 - sin(4*x)/32",
+   "lo": -3,
+   "hi": 3
+  }
  },
  {
   "id": "L3-09",
@@ -825,7 +1049,13 @@ export const PROBLEMS = [
     "title": "Solve for I",
     "body": "$I = \\dfrac{1}{2}\\left(\\sec x\\tan x + \\ln|\\sec x + \\tan x|\\right) + C$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "log(tan(x) + 1/cos(x))/2 + tan(x)/(2*cos(x))",
+   "lo": -1.2,
+   "hi": 1.2
+  }
  },
  {
   "id": "L3-10",
@@ -847,7 +1077,13 @@ export const PROBLEMS = [
     "title": "Combine",
     "body": "$\\dfrac{1}{2}\\ln\\left|\\dfrac{x-1}{x+1}\\right| + C$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "log((x - 1)/(x + 1))/2",
+   "lo": 1.2,
+   "hi": 5
+  }
  },
  {
   "id": "L3-11",
@@ -869,7 +1105,13 @@ export const PROBLEMS = [
     "title": "Integrate",
     "body": "$2\\ln|x + 1| + \\ln|x + 2| + C$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "2*log(x + 1) + log(x + 2)",
+   "lo": 0,
+   "hi": 5
+  }
  },
  {
   "id": "L3-12",
@@ -891,7 +1133,13 @@ export const PROBLEMS = [
     "title": "Integrate",
     "body": "$\\int \\dfrac{dx}{x} - \\int \\dfrac{x}{x^2+1}\\,dx = \\ln|x| - \\dfrac{1}{2}\\ln\\left(x^2+1\\right) + C$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "log(x) - log(x^2 + 1)/2",
+   "lo": 0.2,
+   "hi": 5
+  }
  },
  {
   "id": "L3-13",
@@ -913,7 +1161,13 @@ export const PROBLEMS = [
     "title": "Back to x",
     "body": "$\\dfrac{1}{2}\\left(x\\sqrt{1-x^2} + \\arcsin x\\right) + C$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "x*sqrt(1 - x^2)/2 + asin(x)/2",
+   "lo": -0.9,
+   "hi": 0.9
+  }
  },
  {
   "id": "L3-14",
@@ -939,7 +1193,13 @@ export const PROBLEMS = [
     "title": "Back to x",
     "body": "From the triangle, $\\sin\\theta = \\dfrac{x}{\\sqrt{x^2+4}}$, so the answer is $-\\dfrac{\\sqrt{x^2+4}}{4x} + C$."
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "-sqrt(x^2 + 4)/(4*x)",
+   "lo": 0.3,
+   "hi": 5
+  }
  },
  {
   "id": "L3-15",
@@ -961,7 +1221,13 @@ export const PROBLEMS = [
     "title": "Back to x",
     "body": "$\\arctan(x + 2) + C$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "atan(x + 2)",
+   "lo": -4,
+   "hi": 2
+  }
  },
  {
   "id": "L3-16",
@@ -983,7 +1249,11 @@ export const PROBLEMS = [
     "title": "Evaluate",
     "body": "$(-\\pi\\cos\\pi + \\sin\\pi) - (0) = \\pi$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "val",
+   "value": 3.141592653589793
+  }
  },
  {
   "id": "L3-17",
@@ -1005,7 +1275,13 @@ export const PROBLEMS = [
     "title": "Finish",
     "body": "$\\dfrac{x^3\\ln x}{3} - \\dfrac{x^3}{9} + C$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "x^3*log(x)/3 - x^3/9",
+   "lo": 0.2,
+   "hi": 4
+  }
  },
  {
   "id": "L3-18",
@@ -1027,7 +1303,13 @@ export const PROBLEMS = [
     "title": "Integrate",
     "body": "$\\tan\\dfrac{x}{2} + C$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "ind",
+   "F": "tan(x/2)",
+   "lo": -2.5,
+   "hi": 2.5
+  }
  },
  {
   "id": "L4-01",
@@ -1049,7 +1331,11 @@ export const PROBLEMS = [
     "title": "Take the limit",
     "body": "$= 1$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "val",
+   "value": 1.0
+  }
  },
  {
   "id": "L4-02",
@@ -1071,7 +1357,11 @@ export const PROBLEMS = [
     "title": "Why it works",
     "body": "Each round of parts lowers the power by one: $\\int_0^\\infty x^n e^{-x}dx = n\\int_0^\\infty x^{n-1}e^{-x}dx$."
    }
-  ]
+  ],
+  "check": {
+   "kind": "val",
+   "value": 6.0
+  }
  },
  {
   "id": "L4-03",
@@ -1093,7 +1383,11 @@ export const PROBLEMS = [
     "title": "Take the limit",
     "body": "$(0 - 1) - \\displaystyle\\lim_{a\\to0^+}(a\\ln a - a) = -1 - 0 = -1$, since $a\\ln a \\to 0$."
    }
-  ]
+  ],
+  "check": {
+   "kind": "val",
+   "value": -1.0
+  }
  },
  {
   "id": "L4-04",
@@ -1115,7 +1409,11 @@ export const PROBLEMS = [
     "title": "Halve it",
     "body": "$I = \\sqrt{\\pi}$, and by symmetry the integral from $0$ to $\\infty$ is $\\dfrac{\\sqrt{\\pi}}{2}$."
    }
-  ]
+  ],
+  "check": {
+   "kind": "val",
+   "value": 0.886226925452758
+  }
  },
  {
   "id": "L4-05",
@@ -1137,7 +1435,11 @@ export const PROBLEMS = [
     "title": "Answer",
     "body": "$\\pi$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "val",
+   "value": 3.141592653589793
+  }
  },
  {
   "id": "L4-06",
@@ -1163,7 +1465,11 @@ export const PROBLEMS = [
     "title": "Residue theorem",
     "body": "$2\\pi i \\cdot \\dfrac{e^{-1}}{2i} = \\dfrac{\\pi}{e}$. The arc contributes $0$ as its radius grows."
    }
-  ]
+  ],
+  "check": {
+   "kind": "val",
+   "value": 1.1557273497909217
+  }
  },
  {
   "id": "L4-07",
@@ -1181,7 +1487,11 @@ export const PROBLEMS = [
     "title": "Outer integral (in x)",
     "body": "$\\displaystyle\\int_0^1 (2x + 2)\\,dx = 1 + 2 = 3$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "val",
+   "value": 3.0
+  }
  },
  {
   "id": "L4-08",
@@ -1203,7 +1513,11 @@ export const PROBLEMS = [
     "title": "Outer integral",
     "body": "$\\displaystyle\\int_0^1 \\frac{x^3}{2}\\,dx = \\frac{1}{8}$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "val",
+   "value": 0.125
+  }
  },
  {
   "id": "L4-09",
@@ -1225,7 +1539,11 @@ export const PROBLEMS = [
     "title": "Outer integral",
     "body": "$2\\pi\\cdot\\dfrac{1}{2}\\left(1 - e^{-1}\\right) = \\pi\\left(1 - \\dfrac{1}{e}\\right)$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "val",
+   "value": 1.9858653037988716
+  }
  },
  {
   "id": "L4-10",
@@ -1251,7 +1569,11 @@ export const PROBLEMS = [
     "title": "Set a = 0",
     "body": "$I(0) = \\dfrac{\\pi}{2}$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "val",
+   "value": 1.5707963267948966
+  }
  },
  {
   "id": "L4-11",
@@ -1277,7 +1599,11 @@ export const PROBLEMS = [
     "title": "Set a = 1",
     "body": "$I(1) = \\ln 2$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "val",
+   "value": 0.6931471805599453
+  }
  },
  {
   "id": "L4-12",
@@ -1299,7 +1625,11 @@ export const PROBLEMS = [
     "title": "Answer",
     "body": "$\\dfrac{4\\pi}{3}$, the volume of the unit ball."
    }
-  ]
+  ],
+  "check": {
+   "kind": "val",
+   "value": 4.188790204786391
+  }
  },
  {
   "id": "L4-13",
@@ -1325,7 +1655,11 @@ export const PROBLEMS = [
     "title": "Solve",
     "body": "$2I = -\\dfrac{\\pi}{2}\\ln 2 + I$, so $I = -\\dfrac{\\pi}{2}\\ln 2$."
    }
-  ]
+  ],
+  "check": {
+   "kind": "val",
+   "value": -1.088793045151801
+  }
  },
  {
   "id": "L4-14",
@@ -1347,7 +1681,11 @@ export const PROBLEMS = [
     "title": "Sum",
     "body": "$\\displaystyle\\sum_{n=1}^{\\infty}\\frac{1}{n^2} = \\frac{\\pi^2}{6}$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "val",
+   "value": 1.6449340668482264
+  }
  },
  {
   "id": "L4-15",
@@ -1373,7 +1711,11 @@ export const PROBLEMS = [
     "title": "Residue theorem",
     "body": "$2\\pi i\\cdot\\dfrac{1}{i\\sqrt{3}} = \\dfrac{2\\pi}{\\sqrt{3}}$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "val",
+   "value": 3.6275987284684357
+  }
  },
  {
   "id": "L4-16",
@@ -1395,6 +1737,10 @@ export const PROBLEMS = [
     "title": "Simplify",
     "body": "$\\dfrac{2\\cdot 6}{720} = \\dfrac{1}{60}$"
    }
-  ]
+  ],
+  "check": {
+   "kind": "val",
+   "value": 0.016666666666666666
+  }
  }
 ];
