@@ -96,3 +96,54 @@ export function streaks() {
   }
   return { current, longest };
 }
+
+// ---------- sync between devices
+// Progress travels inside a link: #/sync/<code>. Nothing is sent to a server.
+
+function toBase64Url(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function fromBase64Url(code) {
+  const b64 = code.replace(/-/g, "+").replace(/_/g, "/");
+  const bin = atob(b64 + "===".slice((b64.length + 3) % 4));
+  return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
+}
+
+export function exportCode() {
+  const compact = {};
+  for (const [id, s] of Object.entries(load().solved)) compact[id] = [s.date, s.steps ?? 0];
+  return toBase64Url(JSON.stringify({ v: 1, s: compact }));
+}
+
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Merge progress from a sync code. Returns how many problems were new, or -1 if the code is invalid. */
+export function importCode(code) {
+  let incoming;
+  try {
+    incoming = JSON.parse(fromBase64Url(code));
+  } catch {
+    return -1;
+  }
+  if (!incoming || incoming.v !== 1 || typeof incoming.s !== "object") return -1;
+  const data = load();
+  let added = 0;
+  for (const [id, entry] of Object.entries(incoming.s)) {
+    if (!Array.isArray(entry) || !DATE_RE.test(entry[0]) || !/^L\d-\d{2}$/.test(id)) continue;
+    const [date, steps] = entry;
+    const mine = data.solved[id];
+    if (!mine) {
+      data.solved[id] = { date, steps: Number(steps) || 0 };
+      added++;
+    } else if (date < mine.date) {
+      // Keep the earliest solve so both devices agree on the streak history.
+      data.solved[id] = { date, steps: Number(steps) || 0 };
+    }
+  }
+  save(data);
+  return added;
+}

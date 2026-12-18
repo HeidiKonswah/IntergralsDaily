@@ -143,6 +143,9 @@ main { flex: 1; width: 100%; max-width: 680px; margin: 0 auto; padding: 72px 24p
 .cal .d.on { background: var(--brand); border-color: var(--brand); }
 .cal .d.today { border: 1.5px solid var(--brand); }
 .cal .d.future { border-color: transparent; }
+.sync { border-top: 1px solid var(--rule); padding-top: 36px; margin-top: 40px; display: flex; flex-direction: column; gap: 16px; }
+.sync-text { margin: 0; color: var(--ink-2); }
+.sync-field { width: 100%; font: 15px/1.4 ui-monospace, Menlo, monospace; color: var(--ink-2); border: 1px solid var(--rule); border-radius: 6px; padding: 12px; background: #FAFAFC; min-height: 44px; }
 .danger-zone { text-align: center; margin-top: 48px; }
 
 .site-footer { text-align: center; color: var(--muted); font-size: 15px; font-style: italic; padding: 24px 24px 40px; }
