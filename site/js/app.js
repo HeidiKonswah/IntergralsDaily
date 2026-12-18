@@ -137,12 +137,6 @@ function problemView(p, { header, eyebrow, next }) {
     feedback.delete(p.id);
     rerender();
   };
-  const onPaper = () => {
-    store.markSolved(p.id, shown, { checked: false });
-    feedback.set(p.id, { status: "paper" });
-    rerender({ focusId: "next-btn" });
-  };
-
   const input = h("input", {
     class: "answer-input", id: `ans-${p.id}`, type: "text", inputmode: "text",
     autocapitalize: "off", autocomplete: "off", autocorrect: "off", spellcheck: "false",
@@ -203,18 +197,18 @@ function problemView(p, { header, eyebrow, next }) {
       feedbackView(p),
       h("div", { class: "actions" },
         h("div", { class: "row" },
-          solved && next
-            ? h("a", { class: "btn solid", href: next.href, id: "next-btn", onclick: next.onclick }, next.label)
-            : h("button", { class: "btn solid", type: "submit" }, "Check answer"),
+          header
+            ? [!solved && h("button", { class: "btn solid", type: "submit" }, "Check answer"),
+               next && h("a", { class: solved ? "btn solid" : "btn", href: next.href, id: "next-btn", onclick: next.onclick }, next.label)]
+            : solved && next
+              ? h("a", { class: "btn solid", href: next.href, id: "next-btn", onclick: next.onclick }, next.label)
+              : h("button", { class: "btn solid", type: "submit" }, "Check answer"),
           !done && h("button", { class: "btn", type: "button", onclick: reveal }, shown === 0 ? "Reveal a step" : "Reveal the next step"),
         ),
         h("div", { class: "row links" },
-          guideBySlug.has(p.tech) && h("a", { class: "link-btn", href: `#/guide/${p.tech}/${p.id}` }, "Read the quick guide"),
-          solved
-            ? h("span", { class: "solved-badge" }, "✓ Solved")
-            : h("button", { class: "link-btn", type: "button", onclick: onPaper }, "I solved it on paper"),
+          !header && solved && h("span", { class: "solved-badge" }, "✓ Solved"),
           shown > 0 && h("button", { class: "link-btn", type: "button", onclick: hide }, "Hide the steps"),
-          solved && h("button", { class: "link-btn", type: "button", onclick: unsolve }, "Mark as unsolved"),
+          !header && solved && h("button", { class: "link-btn", type: "button", onclick: unsolve }, "Mark as unsolved"),
         ),
       ),
     ),
@@ -227,73 +221,42 @@ function problemView(p, { header, eyebrow, next }) {
 }
 
 // ---------- daily challenge
-let challengePick = null; // index chosen with the tracker, for today's key and level
+let challengePick = null; // index chosen with Next, for today's key
 let challengeKey = null;
 
-function levelSelect(id, label, { focusAfter } = {}) {
-  const current = store.getLevel();
-  return h("label", { class: "level-pick", for: id },
-    h("span", { class: "preview-cap" }, label),
-    h("span", { class: "select-wrap" },
-      h("select", {
-        class: "level-select", id,
-        onchange: (e) => {
-          store.setLevel(Number(e.target.value));
-          challengePick = null;
-          rerender({ focusId: focusAfter || id });
-        },
-      }, Object.keys(LEVELS).map((lvl) => {
-        const o = h("option", { value: lvl }, `Level ${LEVEL_ROMAN[lvl]} · ${LEVELS[lvl]}`);
-        if (Number(lvl) === current) o.selected = true;
-        return o;
-      })),
-    ),
-  );
+/** Your level: the lowest level that still has problems you haven't solved. */
+function currentLevel() {
+  for (const lvl of [1, 2, 3, 4]) {
+    if (levelProblems(lvl).some((p) => !store.isSolved(p.id))) return lvl;
+  }
+  return 4;
 }
 
-function dailyChallenge(key = store.todayKey(), level = store.getLevel()) {
-  const n = Math.max(0, dayIndex(key));
+function dailyChallenge(key = store.todayKey()) {
+  const level = currentLevel();
   const list = levelProblems(level);
   const ids = store.dailySet(key, level, () => {
-    // Next unsolved problems in library order; top up with the earliest solved ones.
+    // Next unsolved problems in library order; top up with solved ones if the level is nearly done.
     const open = list.filter((p) => !store.isSolved(p.id));
     const done = list.filter((p) => store.isSolved(p.id));
     return [...open, ...done].slice(0, SET_SIZE).map((p) => p.id);
   });
-  return { number: n + 1, level, problems: ids.map((id) => byId.get(id)).filter(Boolean) };
-}
-
-function levelUpPrompt(level) {
-  if (level >= 4 || store.isUpDismissed(level)) return null;
-  const list = levelProblems(level);
-  const solved = list.filter((p) => store.isSolved(p.id)).length;
-  if (solved < Math.ceil(list.length * 0.75)) return null;
-  const nextLevel = level + 1;
-  return h("div", { class: "level-up", role: "status" },
-    h("p", {}, `You’ve solved ${solved} of ${list.length} Level ${LEVEL_ROMAN[level]} problems. Ready for Level ${LEVEL_ROMAN[nextLevel]} · ${LEVELS[nextLevel]}?`),
-    h("div", { class: "actions" }, h("div", { class: "row" },
-      h("button", { class: "btn solid", type: "button", onclick: () => { store.setLevel(nextLevel); challengePick = null; rerender({ focusId: "main", top: true }); } }, `Move to Level ${LEVEL_ROMAN[nextLevel]}`),
-      h("button", { class: "link-btn", type: "button", onclick: () => { store.dismissUp(level); rerender(); } }, "Not yet"),
-    )),
-  );
+  return ids.map((id) => byId.get(id)).filter(Boolean);
 }
 
 function viewToday() {
   const key = store.todayKey();
-  const level = store.getLevel();
-  const { number, problems } = dailyChallenge(key, level);
-  const solvedToday = new Set(store.solvedIdsOn(key));
-  const isDone = (p) => solvedToday.has(p.id);
-  if (challengeKey !== `${key}:${level}`) {
-    challengeKey = `${key}:${level}`;
+  if (challengeKey !== key) {
+    challengeKey = key;
     challengePick = null;
   }
+  const problems = dailyChallenge(key);
+  const solvedToday = new Set(store.solvedIdsOn(key));
+  const isDone = (p) => solvedToday.has(p.id);
   const firstOpen = problems.findIndex((p) => !isDone(p));
   const idx = Math.min(challengePick ?? (firstOpen === -1 ? 0 : firstOpen), problems.length - 1);
-  challengePick = idx; // stay on this problem after it is solved, until "Next problem"
+  challengePick = idx; // stay on this problem after it is solved, until "Next"
   const p = problems[idx];
-  const count = problems.filter(isDone).length;
-  const allDone = count === problems.length;
 
   const go = (i) => (e) => {
     if (e) e.preventDefault();
@@ -303,46 +266,24 @@ function viewToday() {
 
   const tracker = h("ol", { class: "tracker", "aria-label": "Today’s problems" },
     problems.map((q, i) =>
-      h("li", { class: `tk ${isDone(q) ? "solved" : "open"}${i === idx ? " current" : ""}${i < problems.length - 1 && isDone(q) ? " joined" : ""}` },
-        h("button", {
-          type: "button", onclick: go(i), "aria-current": i === idx ? "step" : null,
-          "aria-label": `Problem ${i + 1} of ${problems.length}, ${q.topic}${isDone(q) ? ", solved" : ""}`,
-        },
-          h("span", { class: "tk-dot", "aria-hidden": "true" }, String(i + 1)),
-          h("span", { class: "tk-label", "aria-hidden": "true" }, q.topic),
-        ),
+      h("li", { class: `tk${isDone(q) ? " solved" : ""}${i === idx ? " current" : ""}${i < problems.length - 1 && isDone(q) ? " joined" : ""}` },
+        h("span", { class: "tk-dot", "aria-current": i === idx ? "step" : null, "aria-label": `Problem ${i + 1}${isDone(q) ? ", solved" : ""}` }, String(i + 1)),
       ),
     ),
   );
 
-  const nextOpen = problems.findIndex((q, i) => i > idx && !isDone(q));
-  const anyOpen = problems.findIndex((q, i) => i !== idx && !isDone(q));
-  const target = nextOpen !== -1 ? nextOpen : anyOpen;
-  const next = target !== -1
-    ? { label: "Next problem →", href: "#/", onclick: go(target) }
-    : { label: "See your progress", href: "#/progress" };
+  const next = idx < problems.length - 1 ? { label: "Next →", href: "#/", onclick: go(idx + 1) } : null;
 
-  const header = {
-    isSolved: (id) => solvedToday.has(id),
-    view: h("header", { class: "challenge-head" },
-      h("div", { class: "kicker" }, h("span", { class: "eyebrow" }, `Challenge ${number} · ${prettyDate(key)}`)),
-      levelSelect("level-today", "Your level"),
-      tracker,
-      h("p", { class: "tracker-note", "aria-live": "polite" }, allDone ? `All ${problems.length} solved` : `${count} of ${problems.length} solved`),
-      levelUpPrompt(level),
-      allDone && h("div", { class: "complete" },
-        h("p", {}, "That’s today’s four. See you tomorrow."),
-        h("a", { class: "link-btn", href: "#/progress" }, "See your progress"),
+  return problemView(p, {
+    header: {
+      isSolved: (id) => solvedToday.has(id),
+      view: h("header", { class: "challenge-head" },
+        h("div", { class: "kicker" }, h("span", { class: "eyebrow" }, prettyDate(key))),
+        tracker,
       ),
-    ),
-  };
-
-  const view = problemView(p, { header, next });
-  view.append(h("nav", { class: "pager", "aria-label": "Today’s problems" },
-    idx > 0 ? h("a", { href: "#/", onclick: go(idx - 1) }, "← Previous problem") : h("span"),
-    idx < problems.length - 1 ? h("a", { href: "#/", onclick: go(idx + 1) }, "Next problem →") : h("a", { href: "#/library" }, "Browse the library →"),
-  ));
-  return view;
+    },
+    next,
+  });
 }
 
 // ---------- guides
@@ -397,8 +338,7 @@ function viewProblem(id) {
 }
 
 function viewLibrary() {
-  const today = new Set(dailyChallenge().problems.map((p) => p.id));
-  const myLevel = store.getLevel();
+  const today = new Set(dailyChallenge().map((p) => p.id));
   return h("div", {},
     h("h1", { class: "page-title" }, "Library"),
     h("p", { class: "page-sub" }, `${PROBLEMS.length} problems in four levels, each technique with a quick guide.`),
@@ -410,7 +350,6 @@ function viewLibrary() {
         h("div", { class: "level-head" },
           h("h2", { id: `lvl-${lvl}` }, h("span", {}, `Level ${LEVEL_ROMAN[lvl]}`), LEVELS[lvl]),
           h("span", { class: "level-count" },
-            lvl === myLevel && h("span", { class: "today-tag" }, "Your level "),
             `${solvedN} of ${list.length} solved`),
         ),
         groups.map((g, gi) => {
@@ -489,16 +428,14 @@ function viewProgress() {
       Object.keys(LEVELS).map(Number).map((lvl) => {
         const list = levelProblems(lvl);
         const n = list.filter((p) => store.isSolved(p.id)).length;
-        const mine = lvl === store.getLevel();
-        return h("a", { href: `#/library`, class: mine ? "current" : null },
-          h("span", { class: "lv" }, `Level ${LEVEL_ROMAN[lvl]}${mine ? " · yours" : ""}`),
+        return h("a", { href: `#/library` },
+          h("span", { class: "lv" }, `Level ${LEVEL_ROMAN[lvl]}`),
           h("span", { class: "ct" }, `${n}/${list.length}`),
           h("span", { class: "nm" }, LEVELS[lvl]),
           h("span", { class: "bar", "aria-hidden": "true" }, h("i", { style: `width:${Math.round((100 * n) / list.length)}%` })),
         );
       }),
     ),
-    h("div", { class: "progress-level" }, levelSelect("level-progress", "Challenge level")),
     h("h2", { class: "section-label" }, "Last six weeks"),
     h("div", { class: "cal", role: "img", "aria-label": `${activeDays} days practised in total` },
       ["M", "T", "W", "T", "F", "S", "S"].map((d) => h("span", { class: "h", "aria-hidden": "true" }, d)),

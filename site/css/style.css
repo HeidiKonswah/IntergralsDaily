@@ -113,18 +113,12 @@ main { flex: 1; width: 100%; max-width: 680px; margin: 0 auto; padding: 72px 24p
 .challenge-head { margin-bottom: 40px; }
 .tracker { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .tk { position: relative; display: flex; justify-content: center; }
-.tk:not(:last-child)::after { content: ""; position: absolute; top: 22px; left: calc(50% + 15px); right: calc(-50% + 15px); height: 1px; background: var(--rule); }
+.tk:not(:last-child)::after { content: ""; position: absolute; top: 15px; left: calc(50% + 15px); right: calc(-50% + 15px); height: 1px; background: var(--rule); }
 .tk.joined::after { background: var(--brand); }
-.tk button { background: none; border: 0; padding: 7px 4px; min-height: 44px; min-width: 44px; display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--muted); }
+
 .tk-dot { width: 30px; height: 30px; border-radius: 50%; border: 1px solid #9AA0B4; display: flex; align-items: center; justify-content: center; font-size: 17px; line-height: 1; color: var(--muted); background: var(--paper); }
-.tk-label { font-style: italic; font-size: 15px; text-align: center; line-height: 1.25; }
 .tk.current .tk-dot { border: 1.5px solid var(--brand); color: var(--brand); }
-.tk.current .tk-label { color: var(--brand); }
 .tk.solved .tk-dot { background: var(--brand); border-color: var(--brand); color: #FFFFFF; }
-.tk button:hover .tk-dot { border-color: var(--brand); }
-.tracker-note { text-align: right; font-style: italic; color: var(--muted); font-size: 16px; margin: 10px 0 0; }
-.complete { text-align: center; margin-top: 28px; }
-.complete p { margin: 0; font-style: italic; font-size: 22px; }
 
 /* Answer box */
 .answer-form { display: flex; flex-direction: column; gap: 10px; }
@@ -215,7 +209,6 @@ main { flex: 1; width: 100%; max-width: 680px; margin: 0 auto; padding: 72px 24p
   .big-streak .n { font-size: 80px; }
   .plist a { grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; }
   .plist .topic-name { display: none; }
-  .tk-label { font-size: 13px; }
   .answer-input { font-size: 18px; }
   .actions, .actions .row:not(.links) { align-items: stretch; }
   .actions .row:not(.links) { flex-direction: column; }
@@ -224,24 +217,7 @@ main { flex: 1; width: 100%; max-width: 680px; margin: 0 auto; padding: 72px 24p
   .pager a:last-child { justify-content: flex-end; }
 }
 
-/* Level picker */
 main:focus-visible { outline: none; }
-.level-pick { display: flex; justify-content: center; align-items: baseline; gap: 10px; margin-top: 6px; flex-wrap: wrap; }
-.select-wrap { position: relative; display: inline-flex; }
-.select-wrap::after { content: "▾"; position: absolute; right: 2px; bottom: 12px; font-size: 13px; color: var(--brand); pointer-events: none; }
-.level-select {
-  appearance: none; -webkit-appearance: none; font: italic 19px var(--serif); color: var(--brand); background: transparent;
-  border: 0; border-bottom: 1px solid var(--brand); border-radius: 0; padding: 8px 20px 4px 2px; min-height: 44px; cursor: pointer;
-}
-.level-select:hover { color: var(--brand-dark); border-color: var(--brand-dark); }
-.tk-label { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-width: 12ch; }
-.level-up { margin-top: 24px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 18px 0; text-align: center; }
-.level-up p { margin: 0 0 12px; font-style: italic; color: var(--ink-2); }
-.level-up .actions { align-items: center; padding-top: 0; }
-.level-up .row { justify-content: center; }
-.progress-level { display: flex; justify-content: flex-start; margin: -28px 0 48px; }
-.progress-level .level-pick { justify-content: flex-start; }
-.levels-grid a.current .lv { color: var(--brand); }
 
 /* Library groups and guide rows */
 .tech-head { display: flex; justify-content: space-between; align-items: baseline; margin: 36px 0 0; padding: 0 4px 8px; font-weight: 400; font-size: 21px; border-bottom: 1px solid var(--rule); }
@@ -272,8 +248,4 @@ main:focus-visible { outline: none; }
   .g-go { display: none; }
   .guide-rule { font-size: 20px; }
   .guide-example { font-size: 17px; }
-}
-@media (max-width: 640px) {
-  .level-up .actions .row:not(.links) { align-items: center; }
-  .level-up .btn { width: 100%; }
 }
