@@ -1,7 +1,7 @@
 {
   "name": "Integrals Daily",
   "short_name": "Integrals",
-  "description": "One integral a day, from high school to advanced.",
+  "description": "Learn to integrate, one technique at a time, from high school to advanced.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

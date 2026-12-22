@@ -31,6 +31,8 @@ jobs:
           node-version: "22"
       - name: Test the in-browser answer checker
         run: node tools/test_checker.mjs
+      - name: Test the answer box and keypad
+        run: node tools/test_mathfield.mjs
 
   deploy:
     if: github.event_name != 'pull_request'

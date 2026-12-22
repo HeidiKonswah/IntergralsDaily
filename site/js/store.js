@@ -41,7 +41,7 @@ export function isSolved(id) {
 export function markSolved(id, stepsSeen, { checked = false } = {}) {
   const data = load();
   const today = todayKey();
-  // Keep the first solve date so streak history stays stable.
+  // Keep the first solve date.
   if (!data.solved[id]) data.solved[id] = { date: today, steps: stepsSeen, checked };
   const day = (data.challenges[today] ||= []);
   if (!day.includes(id)) day.push(id);
@@ -83,62 +83,18 @@ export function reset() {
   save({ solved: {}, challenges: {} });
 }
 
-/** Sorted unique dates on which at least one problem was solved. */
-export function activeDays() {
+// ---------- where to continue
+
+/** The technique practised last on this device, or null. */
+export function lastTechnique() {
+  return load().last || null;
+}
+
+export function setLastTechnique(slug) {
   const data = load();
-  const days = new Set(Object.values(data.solved).map((s) => s.date));
-  for (const day of Object.keys(data.challenges)) days.add(day);
-  return [...days].sort();
-}
-
-/** How many problems were solved on each day: { "2026-12-18": 3, ... } */
-export function solvedCountsByDay() {
-  const data = load();
-  const byDay = {};
-  const add = (day, id) => (byDay[day] ||= new Set()).add(id);
-  for (const [id, s] of Object.entries(data.solved)) add(s.date, id);
-  for (const [day, ids] of Object.entries(data.challenges)) for (const id of ids) add(day, id);
-  return Object.fromEntries(Object.entries(byDay).map(([day, ids]) => [day, ids.size]));
-}
-
-export function solvedOn(key) {
-  return activeDays().includes(key);
-}
-
-export function lastDays(n) {
-  const active = new Set(activeDays());
-  const today = todayKey();
-  const out = [];
-  for (let i = n - 1; i >= 0; i--) {
-    const key = shiftKey(today, -i);
-    out.push({ key, active: active.has(key) });
-  }
-  return out;
-}
-
-/**
- * current: consecutive days with a solve, ending today, or ending yesterday
- * if today has no solve yet (the streak is still alive until midnight).
- */
-export function streaks() {
-  const days = activeDays();
-  const set = new Set(days);
-  const today = todayKey();
-  let cursor = set.has(today) ? today : shiftKey(today, -1);
-  let current = 0;
-  while (set.has(cursor)) {
-    current++;
-    cursor = shiftKey(cursor, -1);
-  }
-  let longest = 0;
-  let run = 0;
-  let prev = null;
-  for (const d of days) {
-    run = prev && shiftKey(prev, 1) === d ? run + 1 : 1;
-    longest = Math.max(longest, run);
-    prev = d;
-  }
-  return { current, longest };
+  if (data.last === slug) return;
+  data.last = slug;
+  save(data);
 }
 
 // ---------- sync between devices
@@ -184,7 +140,7 @@ export function importCode(code) {
       data.solved[id] = { date, steps: Number(steps) || 0 };
       added++;
     } else if (date < mine.date) {
-      // Keep the earliest solve so both devices agree on the streak history.
+      // Keep the earliest solve so both devices agree.
       data.solved[id] = { date, steps: Number(steps) || 0 };
     }
   }
